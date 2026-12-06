@@ -97,7 +97,7 @@ const bestandsnaam = pdf.split('/').pop();
         </label>
       </footer>
 
-      <div class="zoom" data-zoomlaag hidden>
+      <div class="zoom" data-zoomlaag role="dialog" aria-modal="true" aria-label="Vergrote weergave" hidden>
         <div class="zoom-balk">
           <button type="button" class="ikoon" data-zoom-uit aria-label="Verkleinen">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21M7.5 10.5h6" /></svg>
@@ -182,11 +182,11 @@ const bestandsnaam = pdf.split('/').pop();
     background: rgb(255 255 255 / 0.08); color: var(--wit); font: inherit; text-align: center; -moz-appearance: textfield;
   }
   .teller input::-webkit-inner-spin-button, .teller input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :global(.vh) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Pagina's in het boek */
   .boek :global(.pagina) { background: var(--wit); overflow: hidden; }
-  .boek :global(.pagina canvas) { width: 100%; height: 100%; display: block; }
+  .boek :global(.pagina img) { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
 
   /* Vergroting */
   .zoom { position: fixed; inset: 0; z-index: 50; background: rgb(6 18 36 / 0.97); display: grid; grid-template-rows: auto 1fr; }

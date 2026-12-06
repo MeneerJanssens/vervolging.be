@@ -85,22 +85,65 @@ export async function startLezer(root: HTMLElement) {
   };
 
   // ---------- Pagina's ----------
+  // Elke pagina is een <img> (geen canvas): page-flip kloont pagina's tijdens het omslaan,
+  // en bij een kloon van een canvas gaat de inhoud verloren. Een afbeelding blijft wel zichtbaar.
+  // Daarnaast krijgt elke pagina de tekst uit de pdf, onzichtbaar maar leesbaar voor schermlezers.
   const paginas: HTMLElement[] = [];
-  const canvassen: HTMLCanvasElement[] = [];
+  const beelden: HTMLImageElement[] = [];
   const getekend: (Getekend | undefined)[] = [];
   for (let i = 0; i < aantal; i++) {
     const div = document.createElement('div');
     div.className = 'pagina';
     // Cover en achterkant stijf, de rest buigt bij het omslaan.
     if (i === 0 || i === aantal - 1) div.dataset.density = 'hard';
-    const canvas = document.createElement('canvas');
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', `Pagina ${i + 1}`);
-    div.append(canvas);
+    const img = document.createElement('img');
+    img.alt = '';
+    img.draggable = false;
+    const tekst = document.createElement('div');
+    tekst.className = 'vh';
+    tekst.setAttribute('role', 'region');
+    tekst.setAttribute('aria-label', `Pagina ${i + 1}`);
+    div.append(img, tekst);
     boek.append(div);
     paginas.push(div);
-    canvassen.push(canvas);
+    beelden.push(img);
   }
+
+  // Tekst per pagina (bij een gesplitste dubbele pagina: alleen de tekst op die helft).
+  (async () => {
+    for (let i = 0; i < aantal; i++) {
+      try {
+        const { nr, helft } = delen[i];
+        const pagina = await doc.getPage(nr);
+        const midden = pagina.getViewport({ scale: 1 }).width / 2;
+        const inhoud = await pagina.getTextContent();
+        let tekst = '';
+        for (const item of inhoud.items) {
+          if (!('str' in item)) continue;
+          const x = item.transform[4] + (item.width ?? 0) / 2;
+          if (helft === 0 && x >= midden) continue;
+          if (helft === 1 && x < midden) continue;
+          tekst += item.str + (item.hasEOL ? '\n' : '');
+        }
+        const p = document.createElement('p');
+        p.textContent = tekst.trim() || 'Op deze pagina staat geen tekst.';
+        paginas[i].querySelector('.vh')!.append(p);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  })();
+
+  const zetBeeld = (i: number, url: string) => {
+    const oud = beelden[i].src;
+    beelden[i].src = url;
+    if (oud.startsWith('blob:')) URL.revokeObjectURL(oud);
+  };
+
+  const naarBlobUrl = (c: HTMLCanvasElement) =>
+    new Promise<string>((ok, fout) =>
+      c.toBlob((b) => (b ? ok(URL.createObjectURL(b)) : fout(new Error('toBlob mislukt'))), 'image/jpeg', 0.9),
+    );
 
   const tekenPagina = (i: number, cssBreedte: number): Promise<void> => {
     const doel = Math.min(MAX_CANVAS, Math.round(cssBreedte * Math.min(window.devicePixelRatio || 1, MAX_DPR)));
@@ -109,14 +152,12 @@ export async function startLezer(root: HTMLElement) {
     const stand: Getekend = { breedte: doel };
     getekend[i] = stand;
     stand.taak = (async () => {
-      // Teken eerst buiten beeld, zodat de oude (lagere) resolutie zichtbaar blijft tot de nieuwe klaar is.
-      const tijdelijk = await tekenOpCanvas(i, doel);
-      if (getekend[i] !== stand) return; // intussen opgeruimd of opnieuw aangevraagd
-      const c = canvassen[i];
-      c.width = tijdelijk.width;
-      c.height = tijdelijk.height;
-      c.getContext('2d')!.drawImage(tijdelijk, 0, 0);
-      tijdelijk.width = tijdelijk.height = 0;
+      // De oude (lagere) resolutie blijft zichtbaar tot de nieuwe klaar is.
+      const c = await tekenOpCanvas(i, doel);
+      const url = await naarBlobUrl(c);
+      c.width = c.height = 0;
+      if (getekend[i] !== stand) return URL.revokeObjectURL(url); // intussen opgeruimd of opnieuw aangevraagd
+      zetBeeld(i, url);
     })().catch((e) => {
       console.error(e);
       if (getekend[i] === stand) getekend[i] = undefined;
@@ -129,7 +170,7 @@ export async function startLezer(root: HTMLElement) {
     for (let i = 0; i < aantal; i++) {
       if (Math.abs(i - rond) > 10 && getekend[i]) {
         getekend[i] = undefined;
-        canvassen[i].width = canvassen[i].height = 0;
+        beelden[i].removeAttribute('src');
       }
     }
   };
@@ -213,6 +254,8 @@ export async function startLezer(root: HTMLElement) {
       for (const p of volgorde) if (p >= 0 && p < aantal) await tekenPagina(p, paginaBreedte);
     })();
     ruimOp(i);
+
+    paginas.forEach((div, k) => div.setAttribute('aria-hidden', String(!pag.includes(k))));
 
     invoer.value = String(i + 1);
     totaal.textContent = pag.length > 1 ? `– ${pag[1] + 1} / ${aantal}` : `/ ${aantal}`;
@@ -302,8 +345,12 @@ export async function startLezer(root: HTMLElement) {
     );
   };
 
+  // Alles achter de vergroting is onbereikbaar zolang die open is.
+  const achtergrond = [...root.children].filter((el) => el !== zoomlaag) as HTMLElement[];
+
   const openZoom = () => {
     zoomOpener = document.activeElement as HTMLElement | null;
+    achtergrond.forEach((el) => (el.inert = true));
     zoomPaginas = zichtbaar();
     zoomStap = 0;
     zoomvlak.innerHTML = '';
@@ -314,6 +361,7 @@ export async function startLezer(root: HTMLElement) {
   const sluitZoom = () => {
     zoomRonde++;
     zoomlaag.hidden = true;
+    achtergrond.forEach((el) => (el.inert = false));
     zoomvlak.innerHTML = '';
     zoomOpener?.focus();
   };
@@ -323,6 +371,10 @@ export async function startLezer(root: HTMLElement) {
     zoomStap = nieuw;
     tekenZoom(true);
   };
+
+  window.addEventListener('resize', () => {
+    if (!zoomlaag.hidden) tekenZoom(true);
+  });
 
   knopZoom.addEventListener('click', openZoom);
   $('[data-zoom-sluit]').addEventListener('click', sluitZoom);
