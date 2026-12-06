@@ -72,3 +72,12 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+# De pdf-lezer laadt PDF.js als module; zorg voor het juiste type.
+[[headers]]
+  for = "/_astro/*.mjs"
+  [headers.values]
+    Content-Type = "text/javascript; charset=utf-8"
+[[headers]]
+  for = "/pdf/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

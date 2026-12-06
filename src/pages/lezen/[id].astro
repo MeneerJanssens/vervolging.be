@@ -1,0 +1,209 @@
+---
+// De eigen bladerlezer voor De Stem (vervangt Heyzine).
+// Er komt een pagina /lezen/<bestandsnaam> voor elk nummer in src/content/tijdschriften/.
+import '@fontsource-variable/montserrat';
+import '../../styles/global.css';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const nummers = await getCollection('tijdschriften');
+  return nummers.map((t) => ({ params: { id: t.id }, props: { t } }));
+}
+
+const { t } = Astro.props;
+const naam = 'De Stem';
+const kop = `${naam}, ${t.data.editie}`;
+const terug = '/de-stem';
+const volleTitel = `${kop} | ${site.kort}`;
+const beschrijving = `Lees ${naam} online: ${t.data.titel}`;
+const canonical = new URL(`/lezen/${t.id}`, Astro.site);
+const og = await getImage({ src: t.data.cover, width: 1200 });
+const pdf = t.data.pdf;
+const bestandsnaam = pdf.split('/').pop();
+---
+
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{volleTitel}</title>
+    <meta name="description" content={beschrijving} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a2342" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="nl_BE" />
+    <meta property="og:site_name" content={site.naam} />
+    <meta property="og:title" content={volleTitel} />
+    <meta property="og:description" content={beschrijving} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    {import.meta.env.PROD && (
+      <script is:inline data-goatcounter={site.goatcounter} async src="//gc.zgo.at/count.js"></script>
+    )}
+  </head>
+  <body>
+    <div class="lezer" data-lezer data-pdf={pdf}>
+      <header class="balk">
+        <a href={terug} class="terug" aria-label="Terug naar De Stem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          <span class="terug-tekst">{naam}</span>
+        </a>
+        <h1 class="titel"><span class="editie">{kop}</span><span class="sub">{t.data.titel}</span></h1>
+        <div class="acties">
+          <button type="button" class="ikoon" data-zoom title="Vergroten (Z)" aria-label="Vergroten" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" /></svg>
+          </button>
+          <button type="button" class="ikoon" data-volledig title="Volledig scherm (F)" aria-label="Volledig scherm" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          </button>
+          <a class="ikoon" href={pdf} download={bestandsnaam} title="Download de pdf" aria-label="Download de pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+          </a>
+        </div>
+      </header>
+
+      <main class="podium" data-podium>
+        <button type="button" class="pijl vorige" data-vorige aria-label="Vorige pagina" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <div class="boek-maat" data-maat>
+          <div class="boek" data-boek></div>
+        </div>
+        <button type="button" class="pijl volgende" data-volgende aria-label="Volgende pagina" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+        <div class="melding" data-melding role="status">
+          <span class="laden" aria-hidden="true"></span>
+          <span data-melding-tekst>{naam} wordt geladen…</span>
+        </div>
+        <noscript>
+          <div class="melding">
+            <span>Je browser toont de bladerversie niet. <a href={pdf}>Open de pdf</a>.</span>
+          </div>
+        </noscript>
+      </main>
+
+      <footer class="voet">
+        <label class="teller">
+          <span class="vh">Ga naar pagina</span>
+          <input type="number" inputmode="numeric" min="1" value="1" data-pagina-invoer aria-describedby="totaal" disabled />
+          <span id="totaal" data-totaal>/ …</span>
+        </label>
+      </footer>
+
+      <div class="zoom" data-zoomlaag role="dialog" aria-modal="true" aria-label="Vergrote weergave" hidden>
+        <div class="zoom-balk">
+          <button type="button" class="ikoon" data-zoom-uit aria-label="Verkleinen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21M7.5 10.5h6" /></svg>
+          </button>
+          <button type="button" class="ikoon" data-zoom-in aria-label="Vergroten">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" /></svg>
+          </button>
+          <button type="button" class="ikoon" data-zoom-sluit aria-label="Sluiten (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div class="zoom-vlak" data-zoomvlak tabindex="0"></div>
+      </div>
+    </div>
+
+    <script>
+      import { startLezer } from '../../scripts/pdf-lezer';
+      const el = document.querySelector<HTMLElement>('[data-lezer]');
+      if (el) startLezer(el);
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html), :global(body) { height: 100%; }
+  :global(body) { background: var(--nacht); color: var(--wit); overflow: hidden; }
+
+  .lezer {
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, var(--nacht-licht), var(--nacht) 70%);
+    font-family: var(--kop);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .balk { display: flex; align-items: center; gap: 1rem; padding: 0.6rem clamp(0.75rem, 2vw, 1.5rem); }
+  .terug { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--wit); text-decoration: none; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+  .terug:hover { color: #9cc7ef; }
+  .titel { flex: 1; min-width: 0; margin: 0; font-size: 0.95rem; font-weight: 700; letter-spacing: 0; text-align: center; line-height: 1.3; }
+  .titel span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .titel .sub { font-weight: 500; opacity: 0.7; font-size: 0.85rem; }
+  .acties { display: flex; gap: 0.25rem; }
+
+  .ikoon {
+    display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem;
+    border: 0; border-radius: 50%; background: transparent; color: var(--wit); cursor: pointer;
+  }
+  .ikoon:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); color: var(--wit); }
+  .ikoon:disabled { opacity: 0.35; cursor: default; }
+
+  .podium { position: relative; min-height: 0; min-width: 0; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .boek-maat { justify-self: center; align-self: center; position: relative; }
+  .boek { margin-inline: auto; }
+
+  .pijl {
+    z-index: 5; width: 3rem; height: 5rem; margin-inline: 0.25rem;
+    display: grid; place-items: center; border: 0; border-radius: 0.5rem;
+    background: transparent; color: var(--wit); cursor: pointer; opacity: 0.75;
+  }
+  .pijl svg { width: 2rem; height: 2rem; }
+  .pijl:hover:not(:disabled) { opacity: 1; background: rgb(255 255 255 / 0.08); }
+  .pijl:disabled { opacity: 0.15; cursor: default; }
+
+  .melding {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    padding: 2rem; text-align: center; font-weight: 600; pointer-events: none;
+  }
+  .melding a { color: #9cc7ef; pointer-events: auto; }
+  .melding.fout { pointer-events: auto; }
+  .laden { width: 1.4rem; height: 1.4rem; border: 3px solid rgb(255 255 255 / 0.25); border-top-color: var(--wit); border-radius: 50%; animation: draai 0.8s linear infinite; }
+  @keyframes draai { to { transform: rotate(360deg); } }
+
+  .voet { display: flex; justify-content: center; padding: 0.5rem; }
+  .teller { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; font-weight: 600; }
+  .teller input {
+    width: 3.6rem; padding: 0.25rem 0.4rem; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 0.35rem;
+    background: rgb(255 255 255 / 0.08); color: var(--wit); font: inherit; text-align: center; -moz-appearance: textfield;
+  }
+  .teller input::-webkit-inner-spin-button, .teller input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  :global(.vh) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Pagina's in het boek */
+  .boek :global(.pagina) { background: var(--wit); overflow: hidden; }
+  .boek :global(.pagina img) { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+
+  /* Vergroting */
+  .zoom { position: fixed; inset: 0; z-index: 50; background: rgb(6 18 36 / 0.97); display: grid; grid-template-rows: auto 1fr; }
+  .zoom-balk { display: flex; justify-content: flex-end; gap: 0.25rem; padding: 0.6rem clamp(0.75rem, 2vw, 1.5rem); }
+  .zoom-vlak { overflow: auto; overscroll-behavior: contain; padding: 0 1rem 2rem; cursor: grab; touch-action: pan-x pan-y; }
+  .zoom-vlak:active { cursor: grabbing; }
+  .zoom-vlak :global(.zoom-rij) { display: flex; gap: 0; width: max-content; margin-inline: auto; }
+  .zoom-vlak :global(canvas) { display: block; background: var(--wit); }
+
+  @media (max-width: 40rem) {
+    .terug-tekst, .titel .sub { display: none; }
+    .titel { text-align: left; }
+    .pijl { position: absolute; top: 50%; transform: translateY(-50%); width: 2.5rem; height: 4rem; margin: 0; background: rgb(10 35 66 / 0.45); }
+    .pijl.vorige { left: 0.25rem; }
+    .pijl.volgende { right: 0.25rem; }
+    .podium { grid-template-columns: minmax(0, 1fr); padding-inline: 0.25rem; }
+    .pijl { opacity: 0.6; background: rgb(10 35 66 / 0.35); }
+    .pijl:disabled { display: none; }
+  }
+</style>

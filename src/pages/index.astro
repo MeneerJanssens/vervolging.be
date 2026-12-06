@@ -9,6 +9,7 @@ import gemeente from '../assets/foto/gemeente-afrika.jpg';
 import lezen from '../assets/foto/kinderen-lezen-bij-hut.jpg';
 import boek from '../assets/foto/boek-jas-met-kogelgaten.jpg';
 import { eindIso, periode, vandaagIso } from '../lib/datum';
+import { leesLink } from '../lib/lezen';
 
 const projecten = (await getCollection('projecten', (p) => p.data.status === 'lopend')).sort((a, b) => a.data.volgorde - b.data.volgorde);
 const stem = (await getCollection('tijdschriften', (t) => t.data.reeks === 'de-stem')).sort((a, b) => +b.data.datum - +a.data.datum)[0];
@@ -153,7 +154,7 @@ const komend = (await getCollection('evenementen', (e) => !e.data.concept && ein
     <div class="wrap lezen">
       {stem && (
         <article class="lees-blok">
-          <a href={stem.data.flipbook} class="cover" rel="noopener">
+          <a href={leesLink(stem)} class="cover" rel="noopener">
             <Image src={stem.data.cover} alt={`Cover van De Stem, ${stem.data.editie}`} width={360} />
           </a>
           <div>
@@ -161,7 +162,7 @@ const komend = (await getCollection('evenementen', (e) => !e.data.concept && ein
             <p>Elke twee maanden verhalen en gebedspunten uit de vervolgde kerk. Gratis, digitaal in je mailbox.</p>
             <p class="editie">Nu verschenen ({stem.data.editie}): <em>{stem.data.titel}</em></p>
             <div class="knoppen">
-              <a href={stem.data.flipbook} class="knop knop-blauw" rel="noopener">Lees online</a>
+              <a href={leesLink(stem)} class="knop knop-blauw" rel="noopener">Lees online</a>
               <a href="/de-stem#abonneren" class="knop knop-lijn">Ontvang De Stem</a>
             </div>
           </div>
