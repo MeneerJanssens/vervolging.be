@@ -18,7 +18,7 @@ npm run build    # bouwt de site naar dist/
 | Pagina's en hun teksten | `src/pages/` |
 | Projecten (lopend en afgerond) | `src/content/projecten/` |
 | Agenda | `src/content/evenementen/` (`concept: true` = verborgen) |
-| De Stem en het kinderblad (archief) | `src/content/tijdschriften/` + covers in `src/assets/maandblad/` |
+| De Stem (archief) | `src/content/tijdschriften/` + pdf's in `public/pdf/` + covers in `src/assets/maandblad/` |
 | Video's | `src/content/videos/` + miniaturen in `src/assets/video/` |
 | Gratis boeken | `src/content/boeken/` |
 | Foto's | `src/assets/foto/` |
@@ -26,10 +26,13 @@ npm run build    # bouwt de site naar dist/
 | Doorverwijzingen van de oude Google Site | `netlify.toml` |
 
 ### Een nieuw nummer van De Stem toevoegen
-1. Upload de pdf naar Heyzine en kopieer de link.
-2. Sla de cover op als `src/assets/maandblad/<code>.jpg`.
-3. Kopieer een bestand in `src/content/tijdschriften/` en pas titel, editie, datum, cover en flipbook aan.
-Het nieuwste nummer verschijnt automatisch op de homepage en bovenaan de pagina De Stem.
+1. Zet de pdf in `public/pdf/`, bv. `public/pdf/2026-09-de-stem.pdf`. Hou hem liefst onder 5 MB (exporteer als "kleinste bestand" of voor scherm).
+2. Sla de cover op in `src/assets/maandblad/`, bv. `2026-09.jpg`.
+3. Kopieer een bestand in `src/content/tijdschriften/`, geef het dezelfde naam als de pdf (`2026-09-de-stem.md`) en pas titel, editie, datum, cover en pdf aan.
+
+Het nummer is dan te lezen op `/lezen/2026-09-de-stem`, met bladeren, vergroten, volledig scherm en een downloadknop. Het nieuwste nummer verschijnt automatisch op de homepage en bovenaan de pagina De Stem.
+Dubbele pagina's in de pdf (zoals de drukker ze aanlevert) worden automatisch in twee gesplitst.
+Linken naar een bepaalde pagina kan met `#pagina-6`, bv. `/lezen/2025-09-de-stem#pagina-7` (zo doen de projecten het met `leesMeer`).
 
 ### Een project toevoegen of afsluiten
 Kopieer een bestand in `src/content/projecten/`. Zet `status: afgerond` en het juiste `jaar` om het naar het archief te verplaatsen.

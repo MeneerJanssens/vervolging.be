@@ -3,11 +3,11 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Formulier from '../components/Formulier.astro';
+import { leesLink } from '../lib/lezen';
 
 const alle = (await getCollection('tijdschriften')).sort((a, b) => +b.data.datum - +a.data.datum);
 const stem = alle.filter((t) => t.data.reeks === 'de-stem');
 const [laatste, ...archief] = stem;
-const kinderblad = alle.find((t) => t.data.reeks === 'kinderblad');
 ---
 
 <Base titel="De Stem" beschrijving="De Stem van Vervolgde Christenen: elke twee maanden gratis verhalen, nieuws en gebedspunten uit de vervolgde kerk.">
@@ -24,33 +24,18 @@ const kinderblad = alle.find((t) => t.data.reeks === 'kinderblad');
           <li>Je weet waarvoor je kunt bidden en hoe je kunt helpen.</li>
         </ul>
         <div class="knoppen">
-          {laatste && <a href={laatste.data.flipbook} class="knop knop-blauw" rel="noopener">Lees het nieuwste nummer</a>}
+          {laatste && <a href={leesLink(laatste)} class="knop knop-blauw" rel="noopener">Lees het nieuwste nummer</a>}
           <a href="#abonneren" class="knop knop-lijn">Ontvang De Stem gratis</a>
         </div>
       </div>
       {laatste && (
-        <a href={laatste.data.flipbook} class="cover-groot" rel="noopener">
+        <a href={leesLink(laatste)} class="cover-groot" rel="noopener">
           <Image src={laatste.data.cover} alt={`Cover van De Stem, ${laatste.data.editie}: ${laatste.data.titel}`} widths={[360, 540, 720]} sizes="(max-width: 56rem) 70vw, 30vw" loading="eager" />
           <span class="cover-label">{laatste.data.editie}</span>
         </a>
       )}
     </div>
   </section>
-
-  {kinderblad && (
-    <section class="sectie kinder">
-      <div class="wrap kinder-raster">
-        <a href={kinderblad.data.flipbook} rel="noopener">
-          <Image src={kinderblad.data.cover} alt={`Cover van het kinderblad: ${kinderblad.data.titel}`} width={320} />
-        </a>
-        <div>
-          <h2>Voor kinderen: {kinderblad.data.titel}</h2>
-          <p>Het kinderblad Stef, van onze Nederlandse zusterorganisatie SDOK, vertelt kinderen over leeftijdsgenoten die om hun geloof vervolgd worden.</p>
-          <a href={kinderblad.data.flipbook} class="link-sterk" rel="noopener">Lees het kinderblad</a>
-        </div>
-      </div>
-    </section>
-  )}
 
   {archief.length > 0 && (
     <section class="sectie sectie-papier">
@@ -59,7 +44,7 @@ const kinderblad = alle.find((t) => t.data.reeks === 'kinderblad');
         <ul class="archief">
           {archief.map((t) => (
             <li>
-              <a href={t.data.flipbook} rel="noopener">
+              <a href={leesLink(t)} rel="noopener">
                 <Image src={t.data.cover} alt="" widths={[240, 400]} sizes="(max-width: 40rem) 45vw, 16rem" />
                 <span class="editie">{t.data.editie}</span>
                 <span class="titel">{t.data.titel}</span>
@@ -98,7 +83,6 @@ const kinderblad = alle.find((t) => t.data.reeks === 'kinderblad');
           <div class="veld"><label for="s-postcode">Postcode</label><input id="s-postcode" name="postcode" type="text" autocomplete="postal-code" data-adres required /></div>
           <div class="veld"><label for="s-gemeente">Gemeente</label><input id="s-gemeente" name="gemeente" type="text" autocomplete="address-level2" data-adres required /></div>
         </div>
-        <label class="keuze"><input type="checkbox" name="kinderblad" value="ja" /> Stuur ook het kinderblad Stef mee</label>
       </Formulier>
     </div>
   </section>
@@ -133,8 +117,6 @@ const kinderblad = alle.find((t) => t.data.reeks === 'kinderblad');
     font-family: var(--kop); font-weight: 700; font-size: 0.9rem;
     padding: 0.5rem 0.9rem;
   }
-  .kinder-raster { display: grid; grid-template-columns: 12rem 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; max-width: 56rem; }
-  .kinder-raster img { width: 100%; box-shadow: 0 20px 35px -18px rgb(10 35 66 / 0.5); }
   .archief { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 12rem), 1fr)); gap: 2.5rem 2rem; }
   .archief a { text-decoration: none; color: var(--inkt); display: block; }
   .archief img { width: 100%; box-shadow: 0 16px 28px -16px rgb(10 35 66 / 0.5); margin-bottom: 1rem; transition: transform 0.2s; }
@@ -146,6 +128,5 @@ const kinderblad = alle.find((t) => t.data.reeks === 'kinderblad');
   @media (max-width: 56rem) {
     .kop-raster, .twee { grid-template-columns: 1fr; }
     .cover-groot { max-width: 18rem; }
-    .kinder-raster { grid-template-columns: 8rem 1fr; }
   }
 </style>

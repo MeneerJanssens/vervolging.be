@@ -18,7 +18,8 @@ const projecten = defineCollection({
       fotoAlt: z.string().optional(),
       // true = geen foto van het project zelf, maar een sfeerbeeld
       fotoIllustratie: z.boolean().default(false),
-      leesMeer: z.string().url().optional(),
+      // Link naar het verhaal in De Stem, bv. "/lezen/2025-09-de-stem#pagina-6"
+      leesMeer: z.string().optional(),
       volgorde: z.number().default(100),
     }),
 });
@@ -46,12 +47,12 @@ const tijdschriften = defineCollection({
   schema: ({ image }) =>
     z.object({
       titel: z.string(),
-      reeks: z.enum(['de-stem', 'kinderblad']),
+      reeks: z.enum(['de-stem']),
       editie: z.string(),
       datum: z.coerce.date(),
       cover: image(),
-      flipbook: z.string().url(),
-      pdf: z.string().optional(),
+      // De pdf in public/pdf/, bv. "/pdf/2026-05-de-stem.pdf". Wordt getoond in de eigen lezer op /lezen/<bestandsnaam>.
+      pdf: z.string().regex(/^\/pdf\/.+\.pdf$/, 'Gebruik de vorm /pdf/<naam>.pdf'),
     }),
 });
 

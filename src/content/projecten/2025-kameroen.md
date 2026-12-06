@@ -6,5 +6,5 @@ jaar: 2025
 volgorde: 2
 samenvatting: >-
   Praktische en geestelijke steun voor voorgangers in het noorden van het land.
-leesMeer: https://heyzine.com/flip-book/7ffab01a30.html#page/6
+leesMeer: /lezen/2025-03-de-stem#pagina-6
 ---
