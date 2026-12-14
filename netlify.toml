@@ -72,3 +72,15 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/pdf/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
+  for = "/paginas/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Afbeeldingen van de pdf-pagina's bewaren tussen builds (zie scripts/pdf-paginas.mjs).
+[[plugins]]
+  package = "/plugins/pagina-cache"

@@ -6,5 +6,5 @@ jaar: 2025
 volgorde: 5
 samenvatting: >-
   Bijbelonderwijs en beroepsopleiding, zodat gelovigen sterker staan in hun geloof en in hun levensonderhoud.
-leesMeer: https://heyzine.com/flip-book/d2206c8bc3.html#page/6
+leesMeer: /lezen/2025-05-de-stem#pagina-6
 ---
