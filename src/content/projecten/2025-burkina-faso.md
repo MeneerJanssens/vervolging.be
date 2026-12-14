@@ -6,5 +6,5 @@ jaar: 2025
 volgorde: 1
 samenvatting: >-
   Noodhulp voor gezinnen die voor het geweld moesten vluchten.
-leesMeer: https://heyzine.com/flip-book/f22c24323c.html#page/6
+leesMeer: /lezen/2025-01-de-stem#pagina-6
 ---
