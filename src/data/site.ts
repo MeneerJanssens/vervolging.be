@@ -15,6 +15,8 @@ export const site = {
   ondernemingsnummer: '',
   iban: 'BE28 4162 0287 8120',
   bic: 'KREDBBEB',
+  // Mededeling bij een gift (ook in de betaal-QR-code op Steun ons)
+  mededeling: 'Gift HVK',
   kofi: 'https://ko-fi.com/hulpaandeverdruktekerk',
   facebook: 'https://www.facebook.com/HVKAEM/',
   // TODO: YouTube-kanaal-URL aanvullen

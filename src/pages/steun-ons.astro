@@ -3,6 +3,10 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import foto from '../assets/foto/gemeente-afrika.jpg';
+import { betaalQrSvg } from '../lib/betaalqr';
+
+// Bij het bouwen gemaakt: geen script of externe dienst nodig in de browser.
+const qr = await betaalQrSvg();
 ---
 
 <Base titel="Steun ons" beschrijving="Steun vervolgde christenen met een gift aan Hulp aan de Verdrukte Kerk, eenmalig of maandelijks.">
@@ -27,9 +31,17 @@ import foto from '../assets/foto/gemeente-afrika.jpg';
           <div><dt>Op naam van</dt><dd>{site.naam} {site.rechtsvorm}</dd></div>
           <div><dt>IBAN</dt><dd class="iban">{site.iban}</dd></div>
           <div><dt>BIC</dt><dd>{site.bic}</dd></div>
+          <div><dt>Mededeling</dt><dd>{site.mededeling}</dd></div>
         </dl>
         <button type="button" class="knop knop-lijn kopieer" data-iban={site.iban.replace(/\s/g, '')}>Kopieer IBAN</button>
         <p class="gekopieerd" role="status" aria-live="polite"></p>
+        <figure class="qr">
+          <div class="qr-code" role="img" aria-label={`Betaal-QR-code voor een overschrijving naar ${site.iban} met mededeling ${site.mededeling}`} set:html={qr} />
+          <figcaption>
+            <strong>Scan met je bankapp</strong>
+            Rekeningnummer, naam en mededeling staan dan al ingevuld. Je kiest zelf het bedrag.
+          </figcaption>
+        </figure>
       </article>
 
       <article class="manier">
@@ -78,6 +90,11 @@ import foto from '../assets/foto/gemeente-afrika.jpg';
   .rekening dd { margin: 0; font-family: var(--kop); font-weight: 700; }
   .rekening .iban { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; letter-spacing: 0.02em; color: var(--blauw); }
   .gekopieerd { font-size: 0.92rem; color: var(--steen); min-height: 1.5em; margin-top: 0.5rem; }
+  .qr { display: flex; align-items: center; gap: 1.25rem; margin: 1.75rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--lijn); }
+  .qr-code { flex: 0 0 auto; width: 10rem; background: var(--wit); padding: 0.5rem; border-radius: 4px; }
+  .qr-code :global(svg) { display: block; width: 100%; height: auto; }
+  .qr figcaption { color: var(--steen); font-size: 0.98rem; max-width: 22em; }
+  .qr figcaption strong { display: block; color: var(--inkt); font-family: var(--kop); margin-bottom: 0.25rem; }
   @media (max-width: 56rem) { .steun-raster, .manieren { grid-template-columns: 1fr; } }
   @media (max-width: 30rem) { .rekening div { grid-template-columns: 1fr; gap: 0; } }
 </style>
