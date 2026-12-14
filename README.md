@@ -32,6 +32,8 @@ npm run build    # bouwt de site naar dist/
 
 Het nummer is dan te lezen op `/lezen/2026-09-de-stem`, met bladeren, vergroten, volledig scherm en een downloadknop. Het nieuwste nummer verschijnt automatisch op de homepage en bovenaan de pagina De Stem.
 Dubbele pagina's in de pdf (zoals de drukker ze aanlevert) worden automatisch in twee gesplitst.
+
+Bij elke build zet `scripts/pdf-paginas.mjs` de pdf's om naar afbeeldingen per pagina (`public/paginas/`) en haalt de tekst eruit (`src/data/paginas/`). Zo hoeft de browser geen pdf te verwerken en laadt de lezer ook op een gsm snel. Die mappen staan niet in git; Netlify bewaart ze tussen builds, dus alleen een nieuwe pdf wordt omgezet (ongeveer 10 seconden per nummer).
 Linken naar een bepaalde pagina kan met `#pagina-6`, bv. `/lezen/2025-09-de-stem#pagina-7` (zo doen de projecten het met `leesMeer`).
 
 ### Een project toevoegen of afsluiten

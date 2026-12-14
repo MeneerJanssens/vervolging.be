@@ -8,3 +8,7 @@ dist/
 # Ruwe kopie van de oude Google Site (alleen lokale referentie)
 _bron/huidige-site/
 _bron/projectfotos/urls.txt
+
+# Gemaakt door scripts/pdf-paginas.mjs bij elke build
+public/paginas/
+src/data/paginas/

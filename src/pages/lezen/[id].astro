@@ -21,7 +21,21 @@ const beschrijving = `Lees ${naam} online: ${t.data.titel}`;
 const canonical = new URL(`/lezen/${t.id}`, Astro.site);
 const og = await getImage({ src: t.data.cover, width: 1200 });
 const pdf = t.data.pdf;
-const bestandsnaam = pdf.split('/').pop();
+const bestandsnaam = pdf.split('/').pop()!;
+
+// De pagina's zijn tijdens het bouwen al omgezet naar afbeeldingen + tekst (scripts/pdf-paginas.mjs).
+type Paginas = { breedte: number; hoogte: number; breedtes: number[]; paginas: { tekst: string }[] };
+const alleData = import.meta.glob<Paginas>('../../data/paginas/*.json', { eager: true, import: 'default' });
+const naamZonderPdf = bestandsnaam.replace(/\.pdf$/i, '');
+const data = alleData[`../../data/paginas/${naamZonderPdf}.json`];
+if (!data) throw new Error(`Geen pagina's gevonden voor ${pdf}. Draait scripts/pdf-paginas.mjs wel vóór de build?`);
+const map = `/paginas/${naamZonderPdf}/`;
+const kleinste = Math.min(...data.breedtes);
+const beeldHoogte = Math.round((kleinste * data.hoogte) / data.breedte);
+const aantal = data.paginas.length;
+// Tekst per pagina als alinea's (lege regel = nieuwe alinea, gewone regeleinden worden spaties).
+const alineas = (tekst: string) =>
+  tekst ? tekst.split(/\n{2,}/).map((a) => a.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean) : ['Op deze pagina staat geen tekst.'];
 ---
 
 <!doctype html>
@@ -35,6 +49,8 @@ const bestandsnaam = pdf.split('/').pop();
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0a2342" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="preload" as="image" href={`${map}1-${kleinste}.webp`} fetchpriority="high" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="nl_BE" />
     <meta property="og:site_name" content={site.naam} />
@@ -47,7 +63,14 @@ const bestandsnaam = pdf.split('/').pop();
     )}
   </head>
   <body>
-    <div class="lezer" data-lezer data-pdf={pdf}>
+    <div
+      class="lezer"
+      data-lezer
+      data-pdf={pdf}
+      data-map={map}
+      data-breedtes={data.breedtes.join(',')}
+      data-verhouding={data.breedte / data.hoogte}
+    >
       <header class="balk">
         <a href={terug} class="terug" aria-label="Terug naar De Stem">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
@@ -58,7 +81,7 @@ const bestandsnaam = pdf.split('/').pop();
           <button type="button" class="ikoon" data-zoom title="Vergroten (Z)" aria-label="Vergroten" disabled>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" /></svg>
           </button>
-          <button type="button" class="ikoon" data-volledig title="Volledig scherm (F)" aria-label="Volledig scherm" hidden>
+          <button type="button" class="ikoon" data-volledig title="Volledig scherm (F)" aria-label="Volledig scherm">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
           </button>
           <a class="ikoon" href={pdf} download={bestandsnaam} title="Download de pdf" aria-label="Download de pdf">
@@ -72,7 +95,24 @@ const bestandsnaam = pdf.split('/').pop();
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
         <div class="boek-maat" data-maat>
-          <div class="boek" data-boek></div>
+          <div class="boek" data-boek>
+            {data.paginas.map((p, i) => (
+              <div class="pagina" data-density={i === 0 || i === aantal - 1 ? 'hard' : undefined}>
+                <img
+                  src={`${map}${i + 1}-${kleinste}.webp`}
+                  width={kleinste}
+                  height={beeldHoogte}
+                  alt=""
+                  draggable="false"
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                <div class="vh" role="region" aria-label={`Pagina ${i + 1}`}>
+                  {alineas(p.tekst).map((a) => <p>{a}</p>)}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
         <button type="button" class="pijl volgende" data-volgende aria-label="Volgende pagina" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
@@ -82,18 +122,14 @@ const bestandsnaam = pdf.split('/').pop();
           <span class="laden" aria-hidden="true"></span>
           <span data-melding-tekst>{naam} wordt geladen…</span>
         </div>
-        <noscript>
-          <div class="melding">
-            <span>Je browser toont de bladerversie niet. <a href={pdf}>Open de pdf</a>.</span>
-          </div>
-        </noscript>
       </main>
 
       <footer class="voet">
+        <noscript><p class="zonder-js">Je ziet alle pagina's onder elkaar. <a href={pdf}>Open de pdf</a>.</p></noscript>
         <label class="teller">
           <span class="vh">Ga naar pagina</span>
-          <input type="number" inputmode="numeric" min="1" value="1" data-pagina-invoer aria-describedby="totaal" disabled />
-          <span id="totaal" data-totaal>/ …</span>
+          <input type="number" inputmode="numeric" min="1" max={aantal} value="1" data-pagina-invoer aria-describedby="totaal" disabled />
+          <span id="totaal" data-totaal>/ {aantal}</span>
         </label>
       </footer>
 
@@ -114,7 +150,7 @@ const bestandsnaam = pdf.split('/').pop();
     </div>
 
     <script>
-      import { startLezer } from '../../scripts/pdf-lezer';
+      import { startLezer } from '../../scripts/bladerlezer';
       const el = document.querySelector<HTMLElement>('[data-lezer]');
       if (el) startLezer(el);
     </script>
@@ -138,7 +174,8 @@ const bestandsnaam = pdf.split('/').pop();
 
   svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  .balk { display: flex; align-items: center; gap: 1rem; padding: 0.6rem clamp(0.75rem, 2vw, 1.5rem); }
+  /* Vaste hoogte: zo verschuift het boek niet als het lettertype later binnenkomt. */
+  .balk { display: flex; align-items: center; gap: 1rem; height: 3.75rem; padding: 0 clamp(0.75rem, 2vw, 1.5rem); }
   .terug { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--wit); text-decoration: none; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
   .terug:hover { color: #9cc7ef; }
   .titel { flex: 1; min-width: 0; margin: 0; font-size: 0.95rem; font-weight: 700; letter-spacing: 0; text-align: center; line-height: 1.3; }
@@ -175,7 +212,7 @@ const bestandsnaam = pdf.split('/').pop();
   .laden { width: 1.4rem; height: 1.4rem; border: 3px solid rgb(255 255 255 / 0.25); border-top-color: var(--wit); border-radius: 50%; animation: draai 0.8s linear infinite; }
   @keyframes draai { to { transform: rotate(360deg); } }
 
-  .voet { display: flex; justify-content: center; padding: 0.5rem; }
+  .voet { display: flex; justify-content: center; align-items: center; height: 3.25rem; }
   .teller { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; font-weight: 600; }
   .teller input {
     width: 3.6rem; padding: 0.25rem 0.4rem; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 0.35rem;
@@ -187,6 +224,17 @@ const bestandsnaam = pdf.split('/').pop();
   /* Pagina's in het boek */
   .boek :global(.pagina) { background: var(--wit); overflow: hidden; }
   .boek :global(.pagina img) { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+  /* Tot page-flip klaar is, het boek verbergen (anders flitsen alle pagina's even onder elkaar). */
+  :global(.js) .lezer:not(.klaar) .boek-maat { visibility: hidden; }
+
+  /* Zonder JavaScript: alle pagina's onder elkaar, gewoon scrollen. */
+  :global(html:not(.js)) :global(body) { overflow: auto; }
+  :global(html:not(.js)) .lezer { height: auto; overflow: visible; }
+  :global(html:not(.js)) .podium { display: block; }
+  :global(html:not(.js)) .melding, :global(html:not(.js)) .pijl, :global(html:not(.js)) .teller, :global(html:not(.js)) [data-zoom] { display: none; }
+  :global(html:not(.js)) .boek { display: grid; gap: 1rem; width: min(100% - 2rem, 40rem); padding-block: 1rem; }
+  .zonder-js { margin: 0; text-align: center; font-size: 0.9rem; }
+  .zonder-js a { color: #9cc7ef; }
 
   /* Vergroting */
   .zoom { position: fixed; inset: 0; z-index: 50; background: rgb(6 18 36 / 0.97); display: grid; grid-template-rows: auto 1fr; }
@@ -194,7 +242,7 @@ const bestandsnaam = pdf.split('/').pop();
   .zoom-vlak { overflow: auto; overscroll-behavior: contain; padding: 0 1rem 2rem; cursor: grab; touch-action: pan-x pan-y; }
   .zoom-vlak:active { cursor: grabbing; }
   .zoom-vlak :global(.zoom-rij) { display: flex; gap: 0; width: max-content; margin-inline: auto; }
-  .zoom-vlak :global(canvas) { display: block; background: var(--wit); }
+  .zoom-vlak :global(img) { display: block; background: var(--wit); max-width: none; user-select: none; -webkit-user-drag: none; }
 
   @media (max-width: 40rem) {
     .terug-tekst, .titel .sub { display: none; }

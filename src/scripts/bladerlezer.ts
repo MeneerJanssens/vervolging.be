@@ -1,29 +1,20 @@
-// Bladerlezer voor pdf's: PDF.js tekent de pagina's, page-flip zorgt voor het omslaan.
+// Bladerlezer voor De Stem. De pagina's staan al als afbeeldingen (en tekst) in de HTML:
+// die worden tijdens het bouwen uit de pdf gemaakt door scripts/pdf-paginas.mjs.
+// Dit script laat er alleen een boek van maken met page-flip en kiest per pagina de juiste resolutie.
 // Op een breed scherm zie je twee pagina's naast elkaar (zoals een tijdschrift),
 // op een smal scherm één pagina tegelijk en blader je door te vegen.
-// Brede pdf-pagina's (een dubbele pagina, zoals De Stem die aanlevert) worden in twee losse pagina's gesplitst.
 
-import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy } from 'pdfjs-dist';
-import werkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { PageFlip } from 'page-flip/dist/js/page-flip.module.js';
 
-GlobalWorkerOptions.workerSrc = werkerUrl;
-
 const MAX_DPR = 2;
-const MAX_CANVAS = 4096; // breedte in pixels; groter vraagt te veel geheugen op gsm's
 const ZOOMSTAPPEN = [1, 1.5, 2, 3];
 
-type Getekend = { breedte: number; taak?: Promise<void> };
-/** Eén pagina in het boek: pdf-pagina `nr`, helemaal (null) of de linker- (0) of rechterhelft (1). */
-type Deel = { nr: number; helft: 0 | 1 | null };
-
-export async function startLezer(root: HTMLElement) {
+export function startLezer(root: HTMLElement) {
   const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
   const podium = $('[data-podium]');
   const maat = $('[data-maat]');
   const boek = $('[data-boek]');
   const melding = $('[data-melding]');
-  const meldingTekst = $('[data-melding-tekst]');
   const knopVorige = $<HTMLButtonElement>('[data-vorige]');
   const knopVolgende = $<HTMLButtonElement>('[data-volgende]');
   const knopZoom = $<HTMLButtonElement>('[data-zoom]');
@@ -32,147 +23,39 @@ export async function startLezer(root: HTMLElement) {
   const totaal = $('[data-totaal]');
   const zoomlaag = $('[data-zoomlaag]');
   const zoomvlak = $('[data-zoomvlak]');
-  const pdfUrl = root.dataset.pdf!;
 
-  const toonFout = () => {
-    melding.classList.add('fout');
-    melding.querySelector('.laden')?.remove();
-    meldingTekst.innerHTML = '';
-    meldingTekst.append('Dit nummer kon niet geladen worden. ');
-    const a = document.createElement('a');
-    a.href = pdfUrl;
-    a.textContent = 'Open de pdf';
-    meldingTekst.append(a, '.');
+  const map = root.dataset.map!;
+  const breedtes = root.dataset.breedtes!.split(',').map(Number).sort((a, b) => a - b);
+  const verhouding = Number(root.dataset.verhouding); // breedte / hoogte van één pagina
+  const paginas = [...boek.querySelectorAll<HTMLElement>('.pagina')];
+  const beelden = paginas.map((p) => p.querySelector('img')!);
+  const aantal = paginas.length;
+
+  /** Het adres van pagina i (vanaf 0) in de kleinste breedte die minstens `pixels` breed is. */
+  const bron = (i: number, pixels: number) => {
+    const b = breedtes.find((w) => w >= pixels * 0.9) ?? breedtes[breedtes.length - 1];
+    return { b, url: `${map}${i + 1}-${b}.webp` };
   };
+  const nodig = (cssBreedte: number) => cssBreedte * Math.min(window.devicePixelRatio || 1, MAX_DPR);
 
-  let doc: PDFDocumentProxy;
-  const delen: Deel[] = [];
-  let basis = { width: 595, height: 842 }; // afmetingen van één pagina, in pdf-punten
-  try {
-    doc = await getDocument({ url: pdfUrl }).promise;
-    for (let nr = 1; nr <= doc.numPages; nr++) {
-      const vp = (await doc.getPage(nr)).getViewport({ scale: 1 });
-      if (vp.width > vp.height * 1.2) {
-        delen.push({ nr, helft: 0 }, { nr, helft: 1 });
-        if (nr === 1) basis = { width: vp.width / 2, height: vp.height };
-      } else {
-        delen.push({ nr, helft: null });
-        if (nr === 1) basis = { width: vp.width, height: vp.height };
-      }
-    }
-  } catch (e) {
-    console.error(e);
-    toonFout();
-    return;
-  }
-
-  const aantal = delen.length;
-  const verhouding = basis.width / basis.height; // breedte / hoogte van één pagina
-
-  /** Tekent pagina i van het boek op een (nieuw) canvas van de gevraagde breedte in pixels. */
-  const tekenOpCanvas = async (i: number, doelBreedte: number) => {
-    const { nr, helft } = delen[i];
-    const pagina = await doc.getPage(nr);
-    const vol = pagina.getViewport({ scale: 1 });
-    const breedte = helft === null ? vol.width : vol.width / 2;
-    const schaal = doelBreedte / breedte;
-    const vp = pagina.getViewport({ scale: schaal, offsetX: helft === 1 ? -(vol.width * schaal) / 2 : 0 });
-    const c = document.createElement('canvas');
-    c.width = Math.round(breedte * schaal);
-    c.height = Math.round(vp.height);
-    await pagina.render({ canvas: c, viewport: vp }).promise;
-    return c;
-  };
-
-  // ---------- Pagina's ----------
-  // Elke pagina is een <img> (geen canvas): page-flip kloont pagina's tijdens het omslaan,
-  // en bij een kloon van een canvas gaat de inhoud verloren. Een afbeelding blijft wel zichtbaar.
-  // Daarnaast krijgt elke pagina de tekst uit de pdf, onzichtbaar maar leesbaar voor schermlezers.
-  const paginas: HTMLElement[] = [];
-  const beelden: HTMLImageElement[] = [];
-  const getekend: (Getekend | undefined)[] = [];
-  for (let i = 0; i < aantal; i++) {
-    const div = document.createElement('div');
-    div.className = 'pagina';
-    // Cover en achterkant stijf, de rest buigt bij het omslaan.
-    if (i === 0 || i === aantal - 1) div.dataset.density = 'hard';
-    const img = document.createElement('img');
-    img.alt = '';
-    img.draggable = false;
-    const tekst = document.createElement('div');
-    tekst.className = 'vh';
-    tekst.setAttribute('role', 'region');
-    tekst.setAttribute('aria-label', `Pagina ${i + 1}`);
-    div.append(img, tekst);
-    boek.append(div);
-    paginas.push(div);
-    beelden.push(img);
-  }
-
-  // Tekst per pagina (bij een gesplitste dubbele pagina: alleen de tekst op die helft).
-  (async () => {
-    for (let i = 0; i < aantal; i++) {
-      try {
-        const { nr, helft } = delen[i];
-        const pagina = await doc.getPage(nr);
-        const midden = pagina.getViewport({ scale: 1 }).width / 2;
-        const inhoud = await pagina.getTextContent();
-        let tekst = '';
-        for (const item of inhoud.items) {
-          if (!('str' in item)) continue;
-          const x = item.transform[4] + (item.width ?? 0) / 2;
-          if (helft === 0 && x >= midden) continue;
-          if (helft === 1 && x < midden) continue;
-          tekst += item.str + (item.hasEOL ? '\n' : '');
-        }
-        const p = document.createElement('p');
-        p.textContent = tekst.trim() || 'Op deze pagina staat geen tekst.';
-        paginas[i].querySelector('.vh')!.append(p);
-      } catch (e) {
-        console.error(e);
-      }
-    }
-  })();
-
-  const zetBeeld = (i: number, url: string) => {
-    const oud = beelden[i].src;
-    beelden[i].src = url;
-    if (oud.startsWith('blob:')) URL.revokeObjectURL(oud);
-  };
-
-  const naarBlobUrl = (c: HTMLCanvasElement) =>
-    new Promise<string>((ok, fout) =>
-      c.toBlob((b) => (b ? ok(URL.createObjectURL(b)) : fout(new Error('toBlob mislukt'))), 'image/jpeg', 0.9),
-    );
-
-  const tekenPagina = (i: number, cssBreedte: number): Promise<void> => {
-    const doel = Math.min(MAX_CANVAS, Math.round(cssBreedte * Math.min(window.devicePixelRatio || 1, MAX_DPR)));
-    const huidig = getekend[i];
-    if (huidig && huidig.breedte >= doel * 0.9) return huidig.taak ?? Promise.resolve();
-    const stand: Getekend = { breedte: doel };
-    getekend[i] = stand;
-    stand.taak = (async () => {
-      // De oude (lagere) resolutie blijft zichtbaar tot de nieuwe klaar is.
-      const c = await tekenOpCanvas(i, doel);
-      const url = await naarBlobUrl(c);
-      c.width = c.height = 0;
-      if (getekend[i] !== stand) return URL.revokeObjectURL(url); // intussen opgeruimd of opnieuw aangevraagd
-      zetBeeld(i, url);
-    })().catch((e) => {
-      console.error(e);
-      if (getekend[i] === stand) getekend[i] = undefined;
-    });
-    return stand.taak;
-  };
-
-  // Ruim pagina's ver van de huidige op, zodat lange nummers op gsm geen geheugenproblemen geven.
-  const ruimOp = (rond: number) => {
-    for (let i = 0; i < aantal; i++) {
-      if (Math.abs(i - rond) > 10 && getekend[i]) {
-        getekend[i] = undefined;
-        beelden[i].removeAttribute('src');
-      }
-    }
+  // Per pagina de breedte die nu geladen is (of wordt). Een scherpere versie vervangt de vorige
+  // pas als ze binnen is, zodat je nooit een lege pagina ziet.
+  const geladen = beelden.map(() => breedtes[0]);
+  const laadPagina = (i: number, cssBreedte: number) => {
+    const { b, url } = bron(i, nodig(cssBreedte));
+    const img = beelden[i];
+    if (img.loading === 'lazy') img.loading = 'eager';
+    if (b <= geladen[i]) return;
+    geladen[i] = b;
+    const voor = new Image();
+    voor.decoding = 'async';
+    voor.src = url;
+    voor
+      .decode()
+      .then(() => {
+        if (geladen[i] === b) img.src = url;
+      })
+      .catch(() => {});
   };
 
   // ---------- Afmetingen ----------
@@ -208,8 +91,8 @@ export async function startLezer(root: HTMLElement) {
 
   berekenMaat();
   const flip = new PageFlip(boek, {
-    width: basis.width,
-    height: basis.height,
+    width: 1000 * verhouding,
+    height: 1000,
     size: 'stretch',
     minWidth: 1,
     maxWidth: 100000,
@@ -246,14 +129,12 @@ export async function startLezer(root: HTMLElement) {
   const bijwerken = () => {
     const pag = zichtbaar();
     const i = pag[0];
-    const paginaBreedte = flip.getBoundsRect()?.pageWidth ?? maat.clientWidth;
+    // Breedte van één pagina op het scherm (getBoundsRect().pageWidth klopt niet in de staande stand).
+    const paginaBreedte = flip.getOrientation() === 'portrait' ? maat.clientWidth : maat.clientWidth / 2;
     // Eerst wat je ziet, dan de buren (voor vlot omslaan).
     const volgorde = [...pag];
-    for (let d = 1; d <= 3; d++) volgorde.push(pag[pag.length - 1] + d, i - d);
-    (async () => {
-      for (const p of volgorde) if (p >= 0 && p < aantal) await tekenPagina(p, paginaBreedte);
-    })();
-    ruimOp(i);
+    for (let d = 1; d <= 2; d++) volgorde.push(pag[pag.length - 1] + d, i - d);
+    for (const p of volgorde) if (p >= 0 && p < aantal) laadPagina(p, paginaBreedte);
 
     paginas.forEach((div, k) => div.setAttribute('aria-hidden', String(!pag.includes(k))));
 
@@ -269,9 +150,14 @@ export async function startLezer(root: HTMLElement) {
   flip.on('changeOrientation', bijwerken);
   window.addEventListener('resize', () => requestAnimationFrame(bijwerken));
 
-  melding.hidden = true;
+  // Pas tonen als page-flip de pagina's echt op hun plaats gezet heeft (anders verspringt het beeld).
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      root.classList.add('klaar');
+      melding.hidden = true;
+    }),
+  );
   invoer.disabled = false;
-  invoer.max = String(aantal);
   knopZoom.disabled = false;
   bijwerken();
 
@@ -288,8 +174,9 @@ export async function startLezer(root: HTMLElement) {
   invoer.addEventListener('keydown', (e) => e.stopPropagation());
   window.addEventListener('hashchange', () => gaNaar(leesHash() + 1));
 
-  if (document.fullscreenEnabled) {
-    knopVolledig.hidden = false;
+  // De knop staat standaard in de HTML (zodat de balk niet verspringt); weg waar volledig scherm niet kan (iPhone).
+  if (!document.fullscreenEnabled) knopVolledig.hidden = true;
+  else {
     knopVolledig.addEventListener('click', () => {
       if (document.fullscreenElement) document.exitFullscreen();
       else document.documentElement.requestFullscreen().catch(() => {});
@@ -301,9 +188,7 @@ export async function startLezer(root: HTMLElement) {
   let zoomPaginas: number[] = [];
   let zoomOpener: HTMLElement | null = null;
 
-  let zoomRonde = 0;
-  const tekenZoom = async (behoudMidden = false) => {
-    const ronde = ++zoomRonde;
+  const tekenZoom = (behoudMidden = false) => {
     const vlakB = zoomvlak.clientWidth - 32;
     const vlakH = zoomvlak.clientHeight - 32;
     // Stap 1 = passend op het scherm, daarna groter.
@@ -318,31 +203,39 @@ export async function startLezer(root: HTMLElement) {
     if (!rij) {
       rij = document.createElement('div');
       rij.className = 'zoom-rij';
+      for (const p of zoomPaginas) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.draggable = false;
+        img.src = beelden[p].currentSrc || beelden[p].src; // meteen iets tonen
+        img.dataset.pagina = String(p);
+        rij.append(img);
+      }
       zoomvlak.append(rij);
     }
-    while (rij.children.length < zoomPaginas.length) rij.append(document.createElement('canvas'));
-    const doeken = [...rij.querySelectorAll('canvas')];
-    doeken.forEach((c) => {
-      c.style.width = `${cssBreedte}px`;
-      c.style.height = `${cssHoogte}px`;
+    const imgs = [...rij.querySelectorAll('img')];
+    imgs.forEach((img) => {
+      img.style.width = `${cssBreedte}px`;
+      img.style.height = `${cssHoogte}px`;
     });
     rij.style.paddingTop = `${Math.max(0, (vlakH - cssHoogte) / 2)}px`;
 
     zoomvlak.scrollLeft = fx * zoomvlak.scrollWidth - zoomvlak.clientWidth / 2;
     zoomvlak.scrollTop = fy * zoomvlak.scrollHeight - (behoudMidden ? zoomvlak.clientHeight / 2 : 0);
 
-    const doel = Math.min(MAX_CANVAS, Math.round(cssBreedte * Math.min(window.devicePixelRatio || 1, MAX_DPR)));
-    await Promise.all(
-      zoomPaginas.map(async (p, k) => {
-        const tijdelijk = await tekenOpCanvas(p, doel);
-        if (ronde !== zoomRonde || zoomlaag.hidden) return; // intussen verder gezoomd of gesloten
-        const c = doeken[k];
-        c.width = tijdelijk.width;
-        c.height = tijdelijk.height;
-        c.getContext('2d')!.drawImage(tijdelijk, 0, 0);
-        tijdelijk.width = tijdelijk.height = 0;
-      }),
-    );
+    // Scherpere versie laden als die nodig is.
+    imgs.forEach((img) => {
+      const { url } = bron(Number(img.dataset.pagina), nodig(cssBreedte));
+      if (img.src.endsWith(url)) return;
+      const voor = new Image();
+      voor.src = url;
+      voor
+        .decode()
+        .then(() => {
+          if (!zoomlaag.hidden && img.isConnected) img.src = url;
+        })
+        .catch(() => {});
+    });
   };
 
   // Alles achter de vergroting is onbereikbaar zolang die open is.
@@ -359,7 +252,6 @@ export async function startLezer(root: HTMLElement) {
     tekenZoom();
   };
   const sluitZoom = () => {
-    zoomRonde++;
     zoomlaag.hidden = true;
     achtergrond.forEach((el) => (el.inert = false));
     zoomvlak.innerHTML = '';
@@ -386,6 +278,7 @@ export async function startLezer(root: HTMLElement) {
   let sleep: { x: number; y: number; l: number; t: number } | null = null;
   zoomvlak.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') return;
+    e.preventDefault();
     sleep = { x: e.clientX, y: e.clientY, l: zoomvlak.scrollLeft, t: zoomvlak.scrollTop };
     zoomvlak.setPointerCapture(e.pointerId);
   });
