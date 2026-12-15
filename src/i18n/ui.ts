@@ -86,7 +86,7 @@ export const ui = {
       ['Écrivez une carte', '/fr/agir/ecrivez-une-carte'],
       ['Invitez-nous', '/fr/agir/invitez-nous'],
       ['Devenez bénévole', '/fr/qui-sommes-nous/devenir-benevole'],
-      ['Recevoir le magazine', '/fr/magazine#abonnement'],
+      ['Recevoir La Voix', '/fr/la-voix#abonnement'],
     ],
     voetOrg: [
       ['Qui nous sommes', '/fr/qui-sommes-nous'],

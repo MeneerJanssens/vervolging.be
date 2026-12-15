@@ -19,11 +19,11 @@ const tekst = vertaal(nummer, taal);
 const frPdf = fr ? nummer.data.fr?.pdf : undefined;
 const editie = fr ? (nummer.data.fr?.editie ?? editieFr(nummer.data.datum)) : tekst.editie;
 const L = fr
-  ? { lees: 'Lire', terug: 'Retour au magazine', vergroten: 'Agrandir', volledig: 'Plein écran', download: 'Télécharger le pdf', vorige: 'Page précédente', volgende: 'Page suivante', laden: 'chargement…', zonderJs: 'Toutes les pages sont affichées les unes sous les autres.', openPdf: 'Ouvrir le pdf', gaNaar: 'Aller à la page', vergroot: 'Vue agrandie', verkleinen: 'Réduire', sluiten: 'Fermer (Échap)', pagina: 'Page', geenTekst: "Cette page ne contient pas de texte.", nlNoot: '(en néerlandais)' }
+  ? { lees: 'Lire', terug: 'Retour à La Voix', vergroten: 'Agrandir', volledig: 'Plein écran', download: 'Télécharger le pdf', vorige: 'Page précédente', volgende: 'Page suivante', laden: 'chargement…', zonderJs: 'Toutes les pages sont affichées les unes sous les autres.', openPdf: 'Ouvrir le pdf', gaNaar: 'Aller à la page', vergroot: 'Vue agrandie', verkleinen: 'Réduire', sluiten: 'Fermer (Échap)', pagina: 'Page', geenTekst: "Cette page ne contient pas de texte.", nlNoot: '(en néerlandais)' }
   : { lees: 'Lees', terug: 'Terug naar De Stem', vergroten: 'Vergroten', volledig: 'Volledig scherm', download: 'Download de pdf', vorige: 'Vorige pagina', volgende: 'Volgende pagina', laden: 'wordt geladen…', zonderJs: "Je ziet alle pagina's onder elkaar.", openPdf: 'Open de pdf', gaNaar: 'Ga naar pagina', vergroot: 'Vergrote weergave', verkleinen: 'Verkleinen', sluiten: 'Sluiten (Esc)', pagina: 'Pagina', geenTekst: 'Op deze pagina staat geen tekst.', nlNoot: '' };
-const naam = 'De Stem';
+const naam = fr && frPdf ? 'La Voix' : 'De Stem';
 const kop = `${naam}, ${editie}`;
-const terug = fr ? '/fr/magazine' : '/de-stem';
+const terug = fr ? '/fr/la-voix' : '/de-stem';
 const pad = fr ? `/fr/lire/${nummer.id}` : `/lezen/${nummer.id}`;
 const volleTitel = `${kop} | ${ui[taal].kort}`;
 const beschrijving = `${L.lees} ${naam} online${fr && !frPdf ? ' ' + L.nlNoot : ''}: ${tekst.titel}`;

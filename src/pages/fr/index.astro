@@ -98,7 +98,7 @@ const komend = (await getCollection('evenementen', (e) => !e.data.concept && ein
           </div>
           <div>
             <dt>Informer</dt>
-            <dd>Par notre magazine, des vidéos et des présentations dans les Églises, nous faisons connaître en Belgique ce qui se passe dans le monde.</dd>
+            <dd>Par notre magazine La Voix, des vidéos et des présentations dans les Églises, nous faisons connaître en Belgique ce qui se passe dans le monde.</dd>
           </div>
         </dl>
       </div>
@@ -163,15 +163,15 @@ const komend = (await getCollection('evenementen', (e) => !e.data.concept && ein
       {stem && (
         <article class="lees-blok">
           <a href={leesLink(stem, undefined, 'fr')} class="cover" rel="noopener">
-            <Image src={stem.data.fr?.cover ?? stem.data.cover} alt={`Couverture de De Stem, ${stemEditie}`} width={360} />
+            <Image src={stem.data.fr?.cover ?? stem.data.cover} alt={`Couverture de La Voix, ${stemEditie}`} width={360} />
           </a>
           <div>
-            <h2>Notre magazine</h2>
+            <h2>La Voix</h2>
             <p>Tous les deux mois, des récits et des sujets de prière venus de l'Église persécutée. Gratuit, par e-mail, en français ou en néerlandais.</p>
             <p class="editie">Dernier numéro ({stemEditie}) : <em>{vertaal(stem, 'fr').titel}</em></p>
             <div class="knoppen">
               <a href={leesLink(stem, undefined, 'fr')} class="knop knop-blauw" rel="noopener">Lire en ligne</a>
-              <a href="/fr/magazine#abonnement" class="knop knop-lijn">Recevoir le magazine</a>
+              <a href="/fr/la-voix#abonnement" class="knop knop-lijn">Recevoir La Voix</a>
             </div>
           </div>
         </article>

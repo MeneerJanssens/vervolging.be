@@ -88,5 +88,5 @@ export const navigatieFr: NavItem[] = [
   },
   { label: 'Témoignages', href: '/fr/temoignages' },
   { label: 'Agenda', href: '/fr/agenda' },
-  { label: 'Magazine', href: '/fr/magazine' },
+  { label: 'La Voix', href: '/fr/la-voix' },
 ];

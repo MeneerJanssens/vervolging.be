@@ -1,6 +1,6 @@
 ---
 // Franse vertaling van src/pages/de-stem.astro. Wijzig je de ene, pas dan ook de andere aan.
-// De Stem bestaat ook in het Frans; zonder fr.pdf toont de lezer de Nederlandse uitgave.
+// De Stem heet in het Frans La Voix des chrétiens persécutés. Zonder fr.pdf toont de lezer de Nederlandse uitgave.
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -21,13 +21,13 @@ const stem = alle
 const [laatste, ...archief] = stem;
 ---
 
-<Base titel="Magazine De Stem" beschrijving="Notre magazine : tous les deux mois, gratuitement, des récits, des nouvelles et des sujets de prière de l'Église persécutée.">
+<Base titel="La Voix" beschrijving="La Voix des chrétiens persécutés, notre magazine : tous les deux mois, gratuitement, des récits, des nouvelles et des sujets de prière de l'Église persécutée.">
   <section class="kop-stem">
     <div class="wrap kop-raster">
       <div>
-        <h1>Notre magazine</h1>
+        <h1>La Voix</h1>
         <p class="inleiding">
-          Notre magazine <em>De Stem van Vervolgde Christenen</em> (La voix des chrétiens persécutés) paraît tous les deux mois. Vous y lisez les histoires de frères et sœurs de l'Église persécutée, des nouvelles des projets et des sujets de prière concrets. Gratuit, par e-mail, en français ou en néerlandais.
+          Notre magazine <em>La Voix des chrétiens persécutés</em> paraît tous les deux mois. Vous y lisez les histoires de frères et sœurs de l'Église persécutée, des nouvelles des projets et des sujets de prière concrets. Gratuit, par e-mail, en français ou en néerlandais (<em>De Stem</em>).
         </p>
         <ul class="waarom">
           <li>Vous découvrez des chrétiens persécutés à travers leur propre histoire.</li>
@@ -36,12 +36,12 @@ const [laatste, ...archief] = stem;
         </ul>
         <div class="knoppen">
           {laatste && <a href={leesLink(laatste.t, undefined, 'fr')} class="knop knop-blauw" rel="noopener">Lire le dernier numéro</a>}
-          <a href="#abonnement" class="knop knop-lijn">Recevoir le magazine gratuitement</a>
+          <a href="#abonnement" class="knop knop-lijn">Recevoir La Voix gratuitement</a>
         </div>
       </div>
       {laatste && (
         <a href={leesLink(laatste.t, undefined, 'fr')} class="cover-groot" rel="noopener">
-          <Image src={laatste.cover} alt={`Couverture de De Stem, ${laatste.editie} : ${laatste.titel}`} widths={[360, 540, 720]} sizes="(max-width: 56rem) 70vw, 30vw" loading="eager" />
+          <Image src={laatste.cover} alt={`Couverture de La Voix, ${laatste.editie} : ${laatste.titel}`} widths={[360, 540, 720]} sizes="(max-width: 56rem) 70vw, 30vw" loading="eager" />
           <span class="cover-label">{laatste.editie}{laatste.nl && ' · en néerlandais'}</span>
         </a>
       )}
@@ -70,8 +70,8 @@ const [laatste, ...archief] = stem;
   <section class="sectie" id="abonnement">
     <div class="wrap twee">
       <div>
-        <h2>Recevez le magazine gratuitement</h2>
-        <p>Nous vous envoyons chaque nouveau numéro par e-mail, tous les deux mois. Le magazine paraît uniquement en version numérique. Vous pouvez vous désinscrire à tout moment.</p>
+        <h2>Recevez La Voix gratuitement</h2>
+        <p>Nous vous envoyons chaque nouveau numéro par e-mail, tous les deux mois. La Voix paraît uniquement en version numérique. Vous pouvez vous désinscrire à tout moment.</p>
       </div>
       <Formulier naam="de-stem-abonnement" knop="Je m'inscris">
         <div class="rij">

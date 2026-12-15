@@ -25,7 +25,7 @@ export const paginas: [nl: string, fr: string][] = [
   ['/doe-mee/nodig-ons-uit', '/fr/agir/invitez-nous'],
   ['/getuigenissen', '/fr/temoignages'],
   ['/agenda', '/fr/agenda'],
-  ['/de-stem', '/fr/magazine'],
+  ['/de-stem', '/fr/la-voix'],
   ['/noord-korea', '/fr/coree-du-nord'],
   ['/steun-ons', '/fr/soutenez-nous'],
   ['/contact', '/fr/contact'],

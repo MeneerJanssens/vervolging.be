@@ -57,8 +57,8 @@ const jaren = [...new Set(afgerond.map((p) => p.data.jaar))].sort((a, b) => b - 
               <span class="titel">{p.data.titel}</span>
               <p>{p.data.samenvatting}</p>
               {p.data.leesMeer
-                ? <a href={lokaal(p.data.leesMeer, 'fr')} class="link-sterk" rel="noopener">Lire le récit dans notre magazine (en néerlandais)</a>
-                : <span class="binnenkort">Bientôt dans notre magazine</span>}
+                ? <a href={lokaal(p.data.leesMeer, 'fr')} class="link-sterk" rel="noopener">Lire le récit dans La Voix</a>
+                : <span class="binnenkort">Bientôt dans La Voix</span>}
             </li>
           ))}
         </ul>
