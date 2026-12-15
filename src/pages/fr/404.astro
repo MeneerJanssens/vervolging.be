@@ -1,0 +1,19 @@
+---
+// Franse vertaling van src/pages/404.astro. Netlify toont deze pagina voor onbekende adressen onder /fr/ (zie netlify.toml).
+import Base from '../../layouts/Base.astro';
+---
+
+<Base titel="Page introuvable" noindex andereTaal="/">
+  <section class="sectie">
+    <div class="wrap-smal">
+      <h1>Cette page n'existe pas (ou plus)</h1>
+      <p class="inleiding">Elle a peut-être été déplacée lors du renouvellement de notre site. Choisissez ci-dessous où vous souhaitez aller, ou retournez à l'accueil.</p>
+      <div class="knoppen">
+        <a href="/fr" class="knop knop-blauw">Retour à l'accueil</a>
+        <a href="/fr/notre-action" class="knop knop-lijn">Notre action</a>
+        <a href="/fr/la-voix" class="knop knop-lijn">La Voix</a>
+        <a href="/fr/soutenez-nous" class="knop knop-lijn">Soutenez-nous</a>
+      </div>
+    </div>
+  </section>
+</Base>

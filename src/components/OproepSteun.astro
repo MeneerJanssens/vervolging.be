@@ -2,19 +2,22 @@
 import { Image } from 'astro:assets';
 import foto from '../assets/foto/pakistan-verwoest-huis.jpg';
 import { site } from '../data/site';
+import { taalVan } from '../i18n';
+import { ui } from '../i18n/ui';
 interface Props { titel?: string }
-const { titel = 'Sta naast wie alles riskeert' } = Astro.props;
+const t = ui[taalVan(Astro.url.pathname)];
+const { titel = t.oproepTitel } = Astro.props;
 ---
 
 <section class="oproep">
   <Image src={foto} alt="" widths={[800, 1200, 1600]} sizes="100vw" class="oproep-foto" />
   <div class="wrap oproep-binnen op-donker">
     <h2>{titel}</h2>
-    <p>HVK leeft volledig van giften. Met jouw bijdrage helpen we christenen die om hun geloof hun huis, werk of vrijheid verloren.</p>
-    <p class="oproep-iban">{site.iban}<span>op naam van {site.naam}</span></p>
+    <p>{t.oproepTekst}</p>
+    <p class="oproep-iban">{site.iban}<span>{t.opNaamVan} {site.naam}</span></p>
     <div class="knoppen">
-      <a href="/steun-ons" class="knop knop-doorn">Steun ons</a>
-      <a href="/doe-mee/bid-mee" class="knop knop-lijn">Bid mee</a>
+      <a href={t.steunHref} class="knop knop-doorn">{t.steunOns}</a>
+      <a href={t.bidMeeHref} class="knop knop-lijn">{t.bidMee}</a>
     </div>
   </div>
 </section>

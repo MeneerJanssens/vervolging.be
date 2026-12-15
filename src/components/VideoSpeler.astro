@@ -2,16 +2,19 @@
 // Toont een lokale miniatuur. YouTube (zonder cookies) laadt pas na een klik.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { taalVan } from '../i18n';
+import { ui } from '../i18n/ui';
 interface Props { id: string; titel: string; thumbnail: ImageMetadata }
 const { id, titel, thumbnail } = Astro.props;
+const t = ui[taalVan(Astro.url.pathname)];
 ---
 
 <div class="video" data-video={id} data-titel={titel}>
   <Image src={thumbnail} alt="" widths={[480, 800, 1280]} sizes="(max-width: 56rem) 100vw, 60vw" />
-  <button type="button" class="video-play" aria-label={`Video afspelen: ${titel}`}>
+  <button type="button" class="video-play" aria-label={`${t.videoAfspelen}: ${titel}`}>
     <svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z" fill="currentColor"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
   </button>
-  <p class="video-noot">Bij afspelen laadt YouTube de video.</p>
+  <p class="video-noot">{t.videoNoot}</p>
 </div>
 
 <script>

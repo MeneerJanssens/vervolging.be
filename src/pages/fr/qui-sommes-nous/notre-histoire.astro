@@ -1,0 +1,157 @@
+---
+// Franse vertaling van src/pages/over-ons/ons-verhaal.astro. Wijzig je de ene, pas dan ook de andere aan.
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import Citaat from '../../../components/Citaat.astro';
+import portret from '../../../assets/foto/richard-wurmbrand-portret.png';
+import gevangene from '../../../assets/foto/richard-wurmbrand-gevangene.png';
+import preek from '../../../assets/foto/richard-wurmbrand-preek.jpg';
+import samen from '../../../assets/foto/richard-en-sabina-wurmbrand.jpg';
+---
+
+<Base titel="Notre histoire" beschrijving="Comment le témoignage de Richard et Sabina Wurmbrand a donné naissance à Aide aux Églises Martyres en Belgique.">
+  <PaginaKop
+    titel="La voix qui a secoué le monde"
+    intro="Richard Wurmbrand a passé quatorze ans dans les prisons communistes parce qu'il continuait à annoncer le Christ. Son témoignage est à l'origine d'Aide aux Églises Martyres."
+    foto={portret}
+    fotoAlt="Portrait de Richard Wurmbrand"
+    fotoPositie="50% 20%"
+    donker
+  />
+
+  <section class="sectie">
+    <div class="wrap">
+      <h2>Richard Wurmbrand (1909–2001)</h2>
+      <ol class="tijdlijn">
+        <li>
+          <span class="jaar">1909</span>
+          <div>
+            <p>Richard Wurmbrand naît le 24 mars dans une famille juive à Bucarest, en Roumanie. En 1936, il épouse Sabina. À la fin des années trente, tous deux viennent à la foi en Christ. Ils ont un fils, Mihai.</p>
+          </div>
+        </li>
+        <li>
+          <span class="jaar">1940–1945</span>
+          <div>
+            <p>La Roumanie combat aux côtés de l'Allemagne nazie. Richard, devenu pasteur, annonce l'Évangile à des soldats allemands. Richard et Sabina sont arrêtés et maltraités à plusieurs reprises. La famille de Sabina périt dans les camps de concentration.</p>
+          </div>
+        </li>
+        <li>
+          <span class="jaar">1945</span>
+          <div>
+            <p>Les communistes prennent le pouvoir. Au Congrès des cultes, des responsables religieux jurent fidélité au nouveau régime. Sabina demande à Richard « d'effacer cette honte du visage de Jésus ». Il sait ce que cela lui coûtera, se lève et rappelle aux quatre mille personnes présentes qu'elles ne doivent honorer que le Christ.</p>
+          </div>
+        </li>
+        <li>
+          <span class="jaar">1948</span>
+          <div class="met-foto">
+            <p>Le dimanche matin 29 février, la police secrète arrête Richard. Il disparaît à l'isolement, comme « prisonnier numéro 1 ».</p>
+            <Image src={gevangene} alt="Photo d'identité judiciaire de Richard Wurmbrand, de face et de profil" width={640} />
+          </div>
+        </li>
+        <li>
+          <span class="jaar">1950</span>
+          <div>
+            <p>Sabina est arrêtée à son tour et condamnée aux travaux forcés dans le delta du Danube. Leur fils de neuf ans reste seul. Quand Sabina est libérée en 1953, on lui annonce que Richard est mort en prison.</p>
+          </div>
+        </li>
+        <li>
+          <span class="jaar">1956</span>
+          <div>
+            <p>Richard est pourtant vivant. Après huit ans et demi, il est libéré, gravement torturé, avec l'interdiction formelle de prêcher à nouveau. Il recommence aussitôt.</p>
+          </div>
+        </li>
+        <li>
+          <span class="jaar">1959</span>
+          <div>
+            <p>Il est de nouveau arrêté, et cette fois condamné à 25 ans. Sous la pression de l'Occident, il est libéré de manière anticipée en 1964.</p>
+          </div>
+        </li>
+        <li>
+          <span class="jaar">1965</span>
+          <div class="met-foto">
+            <p>En décembre, des chrétiens occidentaux rachètent la liberté de la famille Wurmbrand pour 10 000 dollars. La police secrète avertit Richard une dernière fois de se taire. Il ne se tait pas. En Europe et en Amérique, Richard et Sabina racontent ce que vivent les chrétiens dans les pays communistes. Le livre de Richard, <em>Torturé pour le Christ</em>, fait le tour du monde. Sabina écrit <em>L'épouse de Richard</em>.</p>
+            <Image src={preek} alt="Richard Wurmbrand parle avec ferveur derrière un pupitre" width={640} />
+          </div>
+        </li>
+        <li>
+          <span class="jaar">2000–2001</span>
+          <div>
+            <p>Sabina meurt le 11 août 2000, Richard le 17 février 2001. Jusqu'à un âge avancé, ils sont restés engagés pour l'Église persécutée.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sectie sectie-papier">
+    <div class="wrap twee">
+      <Citaat wie="Richard Wurmbrand">Je ne croirais pas en la Bible si elle ne valait pas la peine d'être introduite clandestinement partout, au plus grand risque.</Citaat>
+      <Image src={samen} alt="Richard et Sabina Wurmbrand, riant ensemble" widths={[400, 700]} sizes="(max-width: 56rem) 100vw, 40vw" class="samen" />
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="wrap">
+      <h2>De la fondation à AEM</h2>
+      <p class="inleiding">
+        Partout où les Wurmbrand prenaient la parole, des gens voulaient agir. Richard les y encourageait. Ainsi sont nées des fondations Wurmbrand en Europe, au Canada, en Australie, au Brésil et ailleurs. Ensemble, elles forment aujourd'hui l'International Christian Association (ICA).
+      </p>
+      <ol class="tijdlijn">
+        <li>
+          <span class="jaar">1971</span>
+          <div><p>Le 26 octobre, le Hongrois Jozsef Verteties fonde à Verviers, à l'initiative de la mission allemande HMK, l'Association pour l'Église du silence. Elle soutient les chrétiens dans les pays où ils sont persécutés.</p></div>
+        </li>
+        <li>
+          <span class="jaar">1974</span>
+          <div><p>Après une conférence de Richard Wurmbrand en Belgique, Nestor et Yvette Vandenberghe reprennent la direction. Ils envoient les premières lettres d'information en néerlandais.</p></div>
+        </li>
+        <li>
+          <span class="jaar">1981</span>
+          <div><p>L'asbl Christelijke Bond Ondergrondse Kerk (Alliance chrétienne de l'Église clandestine) est officiellement fondée. Le travail se concentre surtout sur les chrétiens du bloc de l'Est.</p></div>
+        </li>
+        <li>
+          <span class="jaar">1993</span>
+          <div><p>L'association reçoit son nom actuel : Hulp aan de Verdrukte Kerk, en français Aide aux Églises Martyres.</p></div>
+        </li>
+        <li>
+          <span class="jaar">Aujourd'hui</span>
+          <div><p>AEM soutient des chrétiens persécutés en Afrique, en Asie et au Moyen-Orient, et fait connaître leurs histoires dans les Églises de toute la Belgique. Avec la même détermination que les Wurmbrand, nous voulons nous tenir aux côtés de nos frères et sœurs.</p></div>
+        </li>
+      </ol>
+      <div class="knoppen">
+        <a href="/fr/notre-action" class="knop knop-blauw">Notre action aujourd'hui</a>
+        <a href="/fr/qui-sommes-nous/devenir-benevole" class="knop knop-lijn">Devenez bénévole</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tijdlijn { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 56rem; }
+  .tijdlijn li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--lijn);
+  }
+  .jaar {
+    font-family: var(--kop);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--doorn);
+    line-height: 1.2;
+  }
+  .tijdlijn p { max-width: 36em; }
+  .met-foto img { margin-top: 1.25rem; width: 100%; max-width: 26rem; border-radius: 3px; filter: grayscale(0.15); }
+  .twee { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .samen { width: 100%; border-radius: 4px; }
+  @media (max-width: 40rem) {
+    .tijdlijn li { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+  @media (max-width: 56rem) {
+    .twee { grid-template-columns: 1fr; }
+  }
+</style>

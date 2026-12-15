@@ -5,6 +5,41 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Domeinen. vervolging.be is het hoofddomein (in Netlify: Domain management -> primary domain);
+# www.vervolging.be stuurt Netlify daar zelf naartoe.
+# persecution.be (met en zonder www) is een domeinalias: bezoekers komen op de Franse versie
+# (adressen onder /fr/ blijven behouden, al de rest gaat naar de Franse startpagina).
+[[redirects]]
+  from = "https://persecution.be/"
+  to = "https://vervolging.be/fr"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.persecution.be/"
+  to = "https://vervolging.be/fr"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/fr/*"
+  to = "https://vervolging.be/fr/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.persecution.be/fr/*"
+  to = "https://vervolging.be/fr/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/*"
+  to = "https://vervolging.be/fr"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.persecution.be/*"
+  to = "https://vervolging.be/fr"
+  status = 301
+  force = true
+
 # Oude Google Sites-adressen doorverwijzen naar de nieuwe pagina's
 [[redirects]]
   from = "/home"
@@ -55,12 +90,11 @@
   to = "/doe-mee/nodig-ons-uit"
   status = 301
 
-# Later, voor de Franse versie op persecution.be:
-# [[redirects]]
-#   from = "https://persecution.be/*"
-#   to = "/fr/:splat"
-#   status = 200
-#   force = true
+# Onbekende adressen onder /fr/ krijgen de Franse foutpagina
+[[redirects]]
+  from = "/fr/*"
+  to = "/fr/404"
+  status = 404
 
 [[headers]]
   for = "/*"

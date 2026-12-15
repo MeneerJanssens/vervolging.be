@@ -1,0 +1,12 @@
+---
+// Franse versie van de bladerlezer: /fr/lire/<bestandsnaam>. Het tijdschrift zelf is Nederlandstalig.
+import { getCollection } from 'astro:content';
+import Bladerlezer from '../../../components/Bladerlezer.astro';
+
+export async function getStaticPaths() {
+  const nummers = await getCollection('tijdschriften');
+  return nummers.map((t) => ({ params: { id: t.id }, props: { t } }));
+}
+---
+
+<Bladerlezer t={Astro.props.t} taal="fr" />

@@ -1,0 +1,89 @@
+---
+// Franse vertaling van src/pages/over-ons/vrijwilliger-worden.astro. Wijzig je de ene, pas dan ook de andere aan.
+import Base from '../../../layouts/Base.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import Formulier from '../../../components/Formulier.astro';
+import foto from '../../../assets/foto/presentatie-kerk.jpg';
+
+// waarde = de Nederlandse naam, zodat alle aanmeldingen in Netlify gelijk binnenkomen
+const rollen = [
+  { titel: 'Traducteur', waarde: 'Vertaler', tekst: "Vous maîtrisez bien une langue, par exemple le néerlandais ou l'anglais, et vous nous aidez à traduire des récits et des textes." },
+  { titel: 'Ambassadeur', waarde: 'Ambassadeur', tekst: "Vous êtes le relais d'AEM dans votre Église. Vous partagez les sujets de prière et le magazine, et vous gardez les chrétiens persécutés à l'esprit de chacun." },
+  { titel: 'Réseaux sociaux', waarde: 'Sociale media', tekst: 'Vous aidez à partager les histoires de chrétiens persécutés sur Facebook, Instagram ou YouTube.' },
+  { titel: 'Général', waarde: 'Algemeen', tekst: 'Administration, envois, événements : vous mettez vos talents là où ils sont le plus utiles à ce moment-là.' },
+];
+---
+
+<Base titel="Devenir bénévole" beschrijving="Aidez AEM comme traducteur, ambassadeur dans votre Église, sur les réseaux sociaux ou là où il le faut.">
+  <PaginaKop
+    titel="Devenez bénévole"
+    intro="AEM est une petite organisation avec un grand cœur pour l'Église persécutée. Avec quelques heures par mois, de chez vous ou dans nos bureaux, vous faites vraiment la différence."
+    foto={foto}
+    fotoAlt="Un orateur parle des chrétiens persécutés dans une salle d'église"
+  />
+
+  <section class="sectie">
+    <div class="wrap">
+      <h2>Où nous avons besoin d'aide</h2>
+      <ul class="rollen">
+        {rollen.map((r) => (
+          <li>
+            <h3>{r.titel}</h3>
+            <p>{r.tekst}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sectie sectie-papier">
+    <div class="wrap twee">
+      <div class="prose">
+        <h2>Est-ce pour vous ?</h2>
+        <p>Vous avez à cœur vos frères et sœurs persécutés et vous voulez mettre vos talents et votre expérience à leur service. L'âge n'a pas d'importance : jeunes et moins jeunes sont les bienvenus.</p>
+        <h3>Ce que nous vous offrons</h3>
+        <ul>
+          <li>Une tâche qui correspond à ce que vous aimez faire et savez bien faire.</li>
+          <li>Une équipe chaleureuse et diverse.</li>
+          <li>Vous vous rapprochez des chrétiens persécutés et de leurs histoires.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 id="inscription">Inscrivez-vous</h2>
+        <p>Laissez-nous vos coordonnées. Nous vous contacterons pour faire connaissance.</p>
+        <Formulier naam="vrijwilliger" knop="Envoyer mon inscription">
+          <div class="rij">
+            <div class="veld"><label for="v-naam">Nom</label><input id="v-naam" name="naam" type="text" required autocomplete="name" /></div>
+            <div class="veld"><label for="v-email">E-mail</label><input id="v-email" name="email" type="email" required autocomplete="email" /></div>
+          </div>
+          <div class="rij">
+            <div class="veld"><label for="v-tel">Téléphone</label><input id="v-tel" name="telefoon" type="tel" autocomplete="tel" /></div>
+            <div class="veld"><label for="v-gemeente">Localité</label><input id="v-gemeente" name="woonplaats" type="text" autocomplete="address-level2" /></div>
+          </div>
+          <fieldset class="veld">
+            <legend>Pour quoi souhaitez-vous aider ?</legend>
+            <div class="keuzes">
+              {rollen.map((r) => (
+                <label class="keuze"><input type="checkbox" name="rol" value={r.waarde} /> {r.titel}</label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="veld">
+            <label for="v-bericht">Parlez-nous de vous</label>
+            <p class="hint" id="v-bericht-hint">Par exemple les langues que vous parlez, le temps dont vous disposez ou l'Église que vous fréquentez.</p>
+            <textarea id="v-bericht" name="bericht" aria-describedby="v-bericht-hint"></textarea>
+          </div>
+        </Formulier>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rollen { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 2.5rem; }
+  .rollen li { border-top: 2px solid var(--doorn); padding-top: 1rem; }
+  .rollen p { color: var(--steen); }
+  .twee { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .twee .prose h2 { margin-top: 0; }
+  @media (max-width: 56rem) { .twee { grid-template-columns: 1fr; } }
+</style>

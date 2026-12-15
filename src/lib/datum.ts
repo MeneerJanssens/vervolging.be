@@ -10,7 +10,9 @@ export const vandaagIso = () => new Date().toLocaleDateString('sv-SE', { timeZon
 /** Laatste dag van een evenement als "JJJJ-MM-DD". */
 export const eindIso = (e: { data: { datum: Date; einddatum?: Date } }) => isoDag(e.data.einddatum ?? e.data.datum);
 
-const fmt = new Intl.DateTimeFormat('nl-BE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const opties = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' } as const;
+const fmt = { nl: new Intl.DateTimeFormat('nl-BE', opties), fr: new Intl.DateTimeFormat('fr-BE', opties) };
 
-/** "2 oktober 2027", "2–3 oktober 2027" of "30 september – 2 oktober 2027". */
-export const periode = (van: Date, tot?: Date) => (tot && isoDag(tot) !== isoDag(van) ? fmt.formatRange(van, tot) : fmt.format(van));
+/** "2 oktober 2027", "2–3 oktober 2027" of "30 september – 2 oktober 2027" (of in het Frans). */
+export const periode = (van: Date, tot?: Date, taal: 'nl' | 'fr' = 'nl') =>
+  tot && isoDag(tot) !== isoDag(van) ? fmt[taal].formatRange(van, tot) : fmt[taal].format(van);

@@ -1,0 +1,50 @@
+---
+// Franse vertaling van src/pages/privacy.astro. Wijzig je de ene, pas dan ook de andere aan.
+import Base from '../../layouts/Base.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import { site } from '../../data/site';
+---
+
+<Base titel="Politique de confidentialité" beschrijving="Comment Aide aux Églises Martyres traite vos données personnelles.">
+  <PaginaKop titel="Politique de confidentialité" intro="Nous traitons vos données avec soin. Vous lirez ici quelles données nous collectons, pourquoi, et quels sont vos droits." />
+
+  <section class="sectie">
+    <div class="wrap-smal prose">
+      <h2>Qui nous sommes</h2>
+      <p>
+        {site.naam} {site.rechtsvorm} ({site.fr.naam}), {site.adres.straat}, {site.adres.postcode} {site.adres.gemeente}{site.ondernemingsnummer && `, numéro d'entreprise ${site.ondernemingsnummer}`},
+        est responsable du traitement de vos données personnelles. Vous pouvez nous joindre à <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <h2>Quelles données nous traitons</h2>
+      <p>Lorsque vous remplissez un formulaire sur ce site, nous traitons les données que vous fournissez vous-même, comme votre nom, votre adresse e-mail, votre adresse postale et votre numéro de téléphone. Nous les utilisons uniquement pour l'objet de ce formulaire :</p>
+      <ul>
+        <li>vous envoyer le magazine La Voix ou un livre gratuit ;</li>
+        <li>vous informer sur un événement auquel vous vous êtes inscrit ;</li>
+        <li>vous contacter au sujet du bénévolat, d'une présentation ou de votre question.</li>
+      </ul>
+      <p>Si vous faites un don, nous conservons les données de votre virement pour notre comptabilité, comme la loi l'exige.</p>
+
+      <h2>Avec qui nous partageons des données</h2>
+      <p>Nous ne vendons ni ne louons jamais vos données. Les formulaires sont traités par Netlify, la plateforme qui héberge ce site.</p>
+
+      <h2>Combien de temps nous conservons les données</h2>
+      <p>Nous conservons vos données aussi longtemps que nécessaire pour l'objectif pour lequel vous les avez données. Si vous vous désinscrivez de La Voix, nous retirons votre adresse e-mail de la liste d'envoi.</p>
+
+      <h2>Statistiques de visite</h2>
+      <p>
+        Pour savoir combien de personnes visitent notre site, nous utilisons GoatCounter. Il fonctionne sans cookies et ne collecte aucune donnée personnelle : nous ne voyons que des totaux anonymes, comme le nombre de visites par page.
+        C'est pourquoi nous ne demandons pas non plus de consentement pour les cookies.
+      </p>
+
+      <h2>Vidéos</h2>
+      <p>Les vidéos YouTube ne se chargent que lorsque vous cliquez sur lecture. C'est seulement alors que votre navigateur se connecte à YouTube (via youtube-nocookie.com). La politique de confidentialité de Google s'applique alors.</p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Vous avez le droit de consulter vos données, de les faire rectifier ou supprimer, et de vous opposer à leur utilisation. Envoyez-nous pour cela un e-mail à <a href={`mailto:${site.email}`}>{site.email}</a>.
+        Si vous n'êtes pas satisfait de la manière dont nous traitons vos données, vous pouvez introduire une plainte auprès de l'<a href="https://www.autoriteprotectiondonnees.be" rel="noopener">Autorité de protection des données</a>.
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,59 +1,59 @@
 ---
 import { Image } from 'astro:assets';
 import stemLogo from '../assets/logo/de-stem-logo.webp';
+import hvkLogo from '../assets/logo/hvk-logo.png';
 import { site } from '../data/site';
+import { taalVan } from '../i18n';
+import { ui } from '../i18n/ui';
 const jaar = new Date().getFullYear();
+const taal = taalVan(Astro.url.pathname);
+const t = ui[taal];
 ---
 
 <footer class="voet">
   <div class="wrap voet-raster">
     <div class="voet-merk">
-      <Image src={stemLogo} alt="HVK, de stem van vervolgde christenen" width={320} class="voet-logo" />
+      {taal === 'fr'
+        ? <Image src={hvkLogo} alt={t.voetLogoAlt} width={160} class="voet-logo voet-logo-rond" />
+        : <Image src={stemLogo} alt={t.voetLogoAlt} width={320} class="voet-logo" />}
       <p>
-        {site.naam} {site.rechtsvorm}<br />
+        {taal === 'fr' && <>{t.naam}<br /></>}
+        {t.wettelijkeNaam}<br />
         {site.adres.straat}, {site.adres.postcode} {site.adres.gemeente}<br />
         <a href={`mailto:${site.email}`}>{site.email}</a>
-        {site.ondernemingsnummer && <><br />Ondernemingsnummer {site.ondernemingsnummer}</>}
+        {site.ondernemingsnummer && <><br />{t.ondernemingsnummer} {site.ondernemingsnummer}</>}
       </p>
     </div>
 
     <div>
-      <h2 class="voet-kop">Doe mee</h2>
+      <h2 class="voet-kop">{t.doeMee}</h2>
       <ul>
-        <li><a href="/doe-mee/bid-mee">Bid mee</a></li>
-        <li><a href="/doe-mee/bemoedig-iemand">Schrijf een kaart</a></li>
-        <li><a href="/doe-mee/nodig-ons-uit">Nodig ons uit</a></li>
-        <li><a href="/over-ons/vrijwilliger-worden">Word vrijwilliger</a></li>
-        <li><a href="/de-stem#abonneren">Ontvang De Stem</a></li>
+        {t.voetDoeMee.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
       </ul>
     </div>
 
     <div>
-      <h2 class="voet-kop">HVK</h2>
+      <h2 class="voet-kop">{t.kort}</h2>
       <ul>
-        <li><a href="/over-ons">Wie we zijn</a></li>
-        <li><a href="/ons-werk">Ons werk</a></li>
-        <li><a href="/agenda">Agenda</a></li>
-        <li><a href="/contact">Contact</a></li>
+        {t.voetOrg.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
         <li><a href={site.facebook} rel="noopener">Facebook</a></li>
-        {site.fransVersie && <li><a href={site.fransVersie} lang="fr">Version française</a></li>}
       </ul>
     </div>
 
     <div class="voet-gift">
-      <h2 class="voet-kop">Geef</h2>
+      <h2 class="voet-kop">{t.geef}</h2>
       <p>
-        Op rekening van {site.naam}<br />
+        {t.opRekeningVan} {site.naam}<br />
         <strong class="iban">{site.iban}</strong><br />
         BIC {site.bic}
       </p>
-      <a href="/steun-ons" class="knop knop-doorn">Steun ons</a>
+      <a href={t.steunHref} class="knop knop-doorn">{t.steunOns}</a>
     </div>
   </div>
 
   <div class="wrap voet-onder">
-    <p>© {jaar} {site.naam} {site.rechtsvorm}</p>
-    <p><a href="/privacy">Privacyverklaring</a></p>
+    <p>© {jaar} {t.wettelijkeNaam}</p>
+    <p><a href={t.privacyHref}>{t.privacy}</a></p>
   </div>
 </footer>
 
@@ -78,6 +78,7 @@ const jaar = new Date().getFullYear();
     border-radius: 8px;
     margin-bottom: 1.25rem;
   }
+  .voet-logo-rond { width: 6.5rem; padding: 0.5rem; }
   .voet-kop {
     font-size: 1rem;
     font-weight: 700;
