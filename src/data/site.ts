@@ -23,7 +23,7 @@ export const site = {
   youtube: '',
   // Franse versie (onder /fr/, persecution.be stuurt daarheen door)
   fr: {
-    naam: "Aide à l'Église Martyre",
+    naam: "Aide aux Églises Martyres",
     kort: 'AEM',
     rechtsvorm: 'asbl',
     tagline: 'La voix des chrétiens persécutés',

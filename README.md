@@ -50,7 +50,7 @@ De site is tweetalig: Nederlands op `/`, Frans op `/fr/`. Rechtsboven (op gsm na
 | Franse pagina's | `src/pages/fr/` (bovenaan elke pagina staat welke Nederlandse pagina erbij hoort) |
 | Welke pagina bij welke hoort (voor de taalknop en Google) | `src/i18n/index.ts` |
 | Menu, voettekst, knoppen | `src/i18n/ui.ts` en `navigatieFr` in `src/data/site.ts` |
-| Franse naam (Aide à l'Église Martyre) | `src/data/site.ts` |
+| Franse naam (Aide aux Églises Martyres) | `src/data/site.ts` |
 | Vertaling van projecten, agenda, video's, boeken, De Stem | in hetzelfde bestand onder `fr:` |
 
 **Afspraak:** elke nieuwe of gewijzigde tekst krijgt meteen ook een Franse vertaling, in dezelfde wijziging. Ontbreekt er een, dan toont de Franse site de Nederlandse tekst.

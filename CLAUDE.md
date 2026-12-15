@@ -5,7 +5,7 @@
   - Pagina's: `src/pages/<pad>.astro` hoort bij `src/pages/fr/<frans-pad>.astro`; het paar staat in `src/i18n/index.ts` (`paginas`). Nieuwe pagina = beide bestanden + paar toevoegen (+ menu in `src/data/site.ts` als nodig).
   - Content (`src/content/**`): vertaling in hetzelfde bestand onder `fr:` (velden zie `src/content.config.ts`).
   - Gedeelde teksten (menu, voettekst, formulieren): `src/i18n/ui.ts`.
-  - Franse pagina's spreken de lezer aan met "vous". De Franse naam is Aide à l'Église Martyre (AEM); wettelijke naam blijft Hulp aan de Verdrukte Kerk vzw.
+  - Franse pagina's spreken de lezer aan met "vous". De Franse naam is Aide aux Églises Martyres (AEM); wettelijke naam blijft Hulp aan de Verdrukte Kerk vzw.
   - Formulieren: zelfde `naam` en veldnamen als de Nederlandse versie (Netlify bundelt ze); keuzewaarden in het Nederlands laten waar dat kan.
   - Controle: `npm run vertalingen`.
 - De Stem en het boek *Een jas met kogelgaten* bestaan ook in het Frans. Een Franse uitgave van De Stem: pdf in `public/pdf/`, en in het content-bestand `fr.pdf` (+ eventueel `fr.cover`). Zonder `fr.pdf` toont de Franse site de Nederlandse pdf met "en néerlandais".
