@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Formulier from '../components/Formulier.astro';
 import { site } from '../data/site';
-import grens from '../assets/foto/noord-korea-grens.jpg';
 import ballon from '../assets/foto/noord-korea-ballon.jpg';
 import microfoon from '../assets/foto/noord-korea-microfoon.jpg';
 ---
@@ -21,11 +20,6 @@ import microfoon from '../assets/foto/noord-korea-microfoon.jpg';
     </div>
   </section>
 
-  <figure class="panorama">
-    <Image src={grens} alt="Een wachttoren op een heuvel kijkt uit over een kaal, heuvelachtig grensgebied onder donkere wolken" widths={[640, 960, 1280]} sizes="100vw" loading="eager" />
-    <figcaption class="wrap">Uitkijkpost aan de grens tussen Zuid- en Noord-Korea.</figcaption>
-  </figure>
-
   <section class="sectie">
     <div class="wrap twee">
       <div class="prose">
@@ -40,7 +34,8 @@ import microfoon from '../assets/foto/noord-korea-microfoon.jpg';
       <div>
         <h2>De sprekers</h2>
         <figure class="foto">
-          <Image src={microfoon} alt="Een vrouw en een man in Koreaanse jassen, elk met een microfoon in de hand, onder een brug" widths={[400, 700, 960]} sizes="(max-width: 56rem) 100vw, 45vw" />
+          <Image src={microfoon} alt="Eric Foley en zijn vrouw in Koreaanse jassen, elk met een microfoon in de hand" widths={[400, 700, 960]} sizes="(max-width: 56rem) 100vw, 45vw" />
+          <figcaption>Eric Foley en zijn vrouw.</figcaption>
         </figure>
         <dl class="sprekers">
           <div>
@@ -126,9 +121,6 @@ import microfoon from '../assets/foto/noord-korea-microfoon.jpg';
   .korea .knop-lijn:hover { background: var(--wit); color: var(--nacht); border-color: var(--wit); }
   .twee { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
   .twee .prose h2 { margin-top: 0; }
-  .panorama { margin: 0; background: var(--nacht); }
-  .panorama img { display: block; width: 100%; height: clamp(14rem, 38vw, 30rem); object-fit: cover; object-position: 85% 50%; }
-  .panorama figcaption { padding-block: 0.7rem; font-size: 0.9rem; color: #c3d1e2; }
   .foto { margin: 1.75rem 0 0; }
   .foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
   .foto figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--steen); }
