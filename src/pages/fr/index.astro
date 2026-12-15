@@ -16,6 +16,7 @@ import { vertaal } from '../../i18n/inhoud';
 
 const projecten = (await getCollection('projecten', (p) => p.data.status === 'lopend')).sort((a, b) => a.data.volgorde - b.data.volgorde);
 const stem = (await getCollection('tijdschriften', (t) => t.data.reeks === 'de-stem')).sort((a, b) => +b.data.datum - +a.data.datum)[0];
+const stemEditie = stem && (stem.data.fr?.editie ?? editieFr(stem.data.datum));
 
 const vandaag = vandaagIso();
 const komend = (await getCollection('evenementen', (e) => !e.data.concept && eindIso(e) >= vandaag)).sort((a, b) => +a.data.datum - +b.data.datum);
@@ -162,12 +163,12 @@ const komend = (await getCollection('evenementen', (e) => !e.data.concept && ein
       {stem && (
         <article class="lees-blok">
           <a href={leesLink(stem, undefined, 'fr')} class="cover" rel="noopener">
-            <Image src={stem.data.cover} alt={`Couverture de De Stem, ${editieFr(stem.data.datum)}`} width={360} />
+            <Image src={stem.data.cover} alt={`Couverture de De Stem, ${stemEditie}`} width={360} />
           </a>
           <div>
             <h2>Notre magazine</h2>
             <p>Tous les deux mois, des récits et des sujets de prière venus de l'Église persécutée. Gratuit, par e-mail. Le magazine <em>De Stem</em> paraît en néerlandais.</p>
-            <p class="editie">Dernier numéro ({editieFr(stem.data.datum)}) : <em>{vertaal(stem, 'fr').titel}</em></p>
+            <p class="editie">Dernier numéro ({stemEditie}) : <em>{vertaal(stem, 'fr').titel}</em></p>
             <div class="knoppen">
               <a href={leesLink(stem, undefined, 'fr')} class="knop knop-blauw" rel="noopener">Lire en ligne</a>
               <a href="/fr/magazine#abonnement" class="knop knop-lijn">Recevoir le magazine</a>

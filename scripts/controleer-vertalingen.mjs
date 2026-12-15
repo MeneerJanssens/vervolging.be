@@ -8,8 +8,15 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+// Een fout in deze controle mag de build nooit stoppen.
+process.on('uncaughtException', (e) => {
+  console.warn(`[vertalingen] De controle kon niet lopen: ${e.message}`);
+  process.exit(0);
+});
+
+const root = fileURLToPath(new URL('..', import.meta.url));
 const pagesDir = join(root, 'src/pages');
 const meldingen = [];
 

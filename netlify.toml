@@ -7,7 +7,8 @@
 
 # Domeinen. vervolging.be is het hoofddomein (in Netlify: Domain management -> primary domain);
 # www.vervolging.be stuurt Netlify daar zelf naartoe.
-# persecution.be (met en zonder www) is een domeinalias: bezoekers komen op de Franse versie.
+# persecution.be (met en zonder www) is een domeinalias: bezoekers komen op de Franse versie
+# (adressen onder /fr/ blijven behouden, al de rest gaat naar de Franse startpagina).
 [[redirects]]
   from = "https://persecution.be/"
   to = "https://vervolging.be/fr"
@@ -30,12 +31,12 @@
   force = true
 [[redirects]]
   from = "https://persecution.be/*"
-  to = "https://vervolging.be/fr/:splat"
+  to = "https://vervolging.be/fr"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.persecution.be/*"
-  to = "https://vervolging.be/fr/:splat"
+  to = "https://vervolging.be/fr"
   status = 301
   force = true
 
