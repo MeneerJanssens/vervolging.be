@@ -1,6 +1,6 @@
 ---
 // Franse vertaling van src/pages/de-stem.astro. Wijzig je de ene, pas dan ook de andere aan.
-// Het tijdschrift De Stem zelf verschijnt alleen in het Nederlands.
+// De Stem bestaat ook in het Frans; zonder fr.pdf toont de lezer de Nederlandse uitgave.
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
@@ -11,17 +11,23 @@ import { vertaal } from '../../i18n/inhoud';
 const alle = (await getCollection('tijdschriften')).sort((a, b) => +b.data.datum - +a.data.datum);
 const stem = alle
   .filter((t) => t.data.reeks === 'de-stem')
-  .map((t) => ({ t, titel: vertaal(t, 'fr').titel, editie: t.data.fr?.editie ?? editieFr(t.data.datum) }));
+  .map((t) => ({
+    t,
+    titel: vertaal(t, 'fr').titel,
+    editie: t.data.fr?.editie ?? editieFr(t.data.datum),
+    cover: t.data.fr?.cover ?? t.data.cover,
+    nl: !t.data.fr?.pdf,
+  }));
 const [laatste, ...archief] = stem;
 ---
 
-<Base titel="Magazine De Stem" beschrijving="De Stem, la voix des chrétiens persécutés : tous les deux mois, gratuitement, des récits, des nouvelles et des sujets de prière de l'Église persécutée (en néerlandais).">
+<Base titel="Magazine De Stem" beschrijving="Notre magazine : tous les deux mois, gratuitement, des récits, des nouvelles et des sujets de prière de l'Église persécutée.">
   <section class="kop-stem">
     <div class="wrap kop-raster">
       <div>
         <h1>Notre magazine</h1>
         <p class="inleiding">
-          Notre magazine <em>De Stem van Vervolgde Christenen</em> (La voix des chrétiens persécutés) paraît tous les deux mois. Vous y lisez les histoires de frères et sœurs de l'Église persécutée, des nouvelles des projets et des sujets de prière concrets. Gratuit, par e-mail. Le magazine paraît en néerlandais.
+          Notre magazine <em>De Stem van Vervolgde Christenen</em> (La voix des chrétiens persécutés) paraît tous les deux mois. Vous y lisez les histoires de frères et sœurs de l'Église persécutée, des nouvelles des projets et des sujets de prière concrets. Gratuit, par e-mail, en français ou en néerlandais.
         </p>
         <ul class="waarom">
           <li>Vous découvrez des chrétiens persécutés à travers leur propre histoire.</li>
@@ -35,8 +41,8 @@ const [laatste, ...archief] = stem;
       </div>
       {laatste && (
         <a href={leesLink(laatste.t, undefined, 'fr')} class="cover-groot" rel="noopener">
-          <Image src={laatste.t.data.cover} alt={`Couverture de De Stem, ${laatste.editie} : ${laatste.titel}`} widths={[360, 540, 720]} sizes="(max-width: 56rem) 70vw, 30vw" loading="eager" />
-          <span class="cover-label">{laatste.editie}</span>
+          <Image src={laatste.cover} alt={`Couverture de De Stem, ${laatste.editie} : ${laatste.titel}`} widths={[360, 540, 720]} sizes="(max-width: 56rem) 70vw, 30vw" loading="eager" />
+          <span class="cover-label">{laatste.editie}{laatste.nl && ' · en néerlandais'}</span>
         </a>
       )}
     </div>
@@ -50,8 +56,8 @@ const [laatste, ...archief] = stem;
           {archief.map((n) => (
             <li>
               <a href={leesLink(n.t, undefined, 'fr')} rel="noopener">
-                <Image src={n.t.data.cover} alt="" widths={[240, 400]} sizes="(max-width: 40rem) 45vw, 16rem" />
-                <span class="editie">{n.editie}</span>
+                <Image src={n.cover} alt="" widths={[240, 400]} sizes="(max-width: 40rem) 45vw, 16rem" />
+                <span class="editie">{n.editie}{n.nl && ' · en néerlandais'}</span>
                 <span class="titel">{n.titel}</span>
               </a>
             </li>
@@ -65,13 +71,20 @@ const [laatste, ...archief] = stem;
     <div class="wrap twee">
       <div>
         <h2>Recevez le magazine gratuitement</h2>
-        <p>Nous vous envoyons chaque nouveau numéro par e-mail, tous les deux mois. Le magazine paraît uniquement en version numérique, et en néerlandais. Vous pouvez vous désinscrire à tout moment.</p>
+        <p>Nous vous envoyons chaque nouveau numéro par e-mail, tous les deux mois. Le magazine paraît uniquement en version numérique. Vous pouvez vous désinscrire à tout moment.</p>
       </div>
       <Formulier naam="de-stem-abonnement" knop="Je m'inscris">
         <div class="rij">
           <div class="veld"><label for="s-naam">Nom</label><input id="s-naam" name="naam" type="text" required autocomplete="name" /></div>
           <div class="veld"><label for="s-email">E-mail</label><input id="s-email" name="email" type="email" required autocomplete="email" /></div>
         </div>
+        <fieldset class="veld">
+          <legend>En quelle langue ?</legend>
+          <div class="keuzes">
+            <label class="keuze"><input type="radio" name="editie" value="Frans" checked /> Français</label>
+            <label class="keuze"><input type="radio" name="editie" value="Nederlands" /> Néerlandais</label>
+          </div>
+        </fieldset>
       </Formulier>
     </div>
   </section>

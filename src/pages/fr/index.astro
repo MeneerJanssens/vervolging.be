@@ -163,11 +163,11 @@ const komend = (await getCollection('evenementen', (e) => !e.data.concept && ein
       {stem && (
         <article class="lees-blok">
           <a href={leesLink(stem, undefined, 'fr')} class="cover" rel="noopener">
-            <Image src={stem.data.cover} alt={`Couverture de De Stem, ${stemEditie}`} width={360} />
+            <Image src={stem.data.fr?.cover ?? stem.data.cover} alt={`Couverture de De Stem, ${stemEditie}`} width={360} />
           </a>
           <div>
             <h2>Notre magazine</h2>
-            <p>Tous les deux mois, des récits et des sujets de prière venus de l'Église persécutée. Gratuit, par e-mail. Le magazine <em>De Stem</em> paraît en néerlandais.</p>
+            <p>Tous les deux mois, des récits et des sujets de prière venus de l'Église persécutée. Gratuit, par e-mail, en français ou en néerlandais.</p>
             <p class="editie">Dernier numéro ({stemEditie}) : <em>{vertaal(stem, 'fr').titel}</em></p>
             <div class="knoppen">
               <a href={leesLink(stem, undefined, 'fr')} class="knop knop-blauw" rel="noopener">Lire en ligne</a>
@@ -182,7 +182,7 @@ const komend = (await getCollection('evenementen', (e) => !e.data.concept && ein
         </a>
         <div>
           <h2>Livre gratuit</h2>
-          <p><em>Een jas met kogelgaten</em> (Une veste criblée de balles) rassemble 40 récits de chrétiens persécutés, chacun avec un texte biblique et une méditation. Un sponsor paie le livre et l'envoi. Le livre est en néerlandais.</p>
+          <p><em>Een jas met kogelgaten</em> (Une veste criblée de balles) rassemble 40 récits de chrétiens persécutés, chacun avec un texte biblique et une méditation. Un sponsor paie le livre et l'envoi. Disponible en français.</p>
           <div class="knoppen">
             <a href="/fr/agir/livre-gratuit" class="knop knop-blauw">Demander le livre</a>
           </div>

@@ -1,7 +1,7 @@
 ---
 // De eigen bladerlezer voor De Stem (vervangt Heyzine).
 // Gebruikt door src/pages/lezen/[id].astro (Nederlands) en src/pages/fr/lire/[id].astro (Frans).
-// Het tijdschrift zelf is Nederlandstalig; alleen de knoppen en titels zijn vertaald.
+// Op de Franse site wordt de Franse pdf getoond als die er is (fr.pdf), anders de Nederlandse.
 import '@fontsource-variable/montserrat';
 import '../styles/global.css';
 import type { CollectionEntry } from 'astro:content';
@@ -16,6 +16,7 @@ interface Props { t: CollectionEntry<'tijdschriften'>; taal: Taal }
 const { t: nummer, taal } = Astro.props;
 const fr = taal === 'fr';
 const tekst = vertaal(nummer, taal);
+const frPdf = fr ? nummer.data.fr?.pdf : undefined;
 const editie = fr ? (nummer.data.fr?.editie ?? editieFr(nummer.data.datum)) : tekst.editie;
 const L = fr
   ? { lees: 'Lire', terug: 'Retour au magazine', vergroten: 'Agrandir', volledig: 'Plein écran', download: 'Télécharger le pdf', vorige: 'Page précédente', volgende: 'Page suivante', laden: 'chargement…', zonderJs: 'Toutes les pages sont affichées les unes sous les autres.', openPdf: 'Ouvrir le pdf', gaNaar: 'Aller à la page', vergroot: 'Vue agrandie', verkleinen: 'Réduire', sluiten: 'Fermer (Échap)', pagina: 'Page', geenTekst: "Cette page ne contient pas de texte.", nlNoot: '(en néerlandais)' }
@@ -25,11 +26,12 @@ const kop = `${naam}, ${editie}`;
 const terug = fr ? '/fr/magazine' : '/de-stem';
 const pad = fr ? `/fr/lire/${nummer.id}` : `/lezen/${nummer.id}`;
 const volleTitel = `${kop} | ${ui[taal].kort}`;
-const beschrijving = `${L.lees} ${naam} online${fr ? ' ' + L.nlNoot : ''}: ${tekst.titel}`;
+const beschrijving = `${L.lees} ${naam} online${fr && !frPdf ? ' ' + L.nlNoot : ''}: ${tekst.titel}`;
 const canonical = new URL(pad, Astro.site);
 const andere = new URL(tegenhanger(pad, fr ? 'nl' : 'fr'), Astro.site);
-const og = await getImage({ src: nummer.data.cover, width: 1200 });
-const pdf = nummer.data.pdf;
+const cover = (fr && nummer.data.fr?.cover) || nummer.data.cover;
+const og = await getImage({ src: cover, width: 1200 });
+const pdf = frPdf ?? nummer.data.pdf;
 const bestandsnaam = pdf.split('/').pop()!;
 
 // De pagina's zijn tijdens het bouwen al omgezet naar afbeeldingen + tekst (scripts/pdf-paginas.mjs).

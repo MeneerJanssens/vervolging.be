@@ -5,13 +5,13 @@ kort: "Veertig korte verhalen van vervolgde christenen, elk met een bijbeltekst 
 volgorde: 1
 fr:
   titel: "Een jas met kogelgaten (Une veste criblée de balles)"
-  kort: "Quarante courts récits de chrétiens persécutés, chacun avec un texte biblique et une méditation. Se lit comme un livre de dévotion quotidienne. (en néerlandais)"
+  kort: "Quarante courts récits de chrétiens persécutés, chacun avec un texte biblique et une méditation. Se lit comme un livre de dévotion quotidienne. Disponible en français."
   tekst: |-
     Le pasteur Hakim porte toujours sa veste trouée par les balles. Elle lui rappelle ce que sa foi lui a coûté. « Ce sont mes médailles », dit-il en passant le doigt dans l’un des trous.
 
     Dans ce livre, vous rencontrez Hakim et 39 autres chrétiens restés fidèles au Christ, même quand cela leur coûtait cher. Leurs récits montrent ce que la foi peut coûter, et vous invitent à croire vous-même avec plus de courage, de persévérance et de joie.
 
-    Ce livre est en néerlandais.
+    Ce livre existe en français.
 ---
 
 Voorganger Hakim draagt zijn jas met kogelgaten nog altijd. Het is zijn herinnering aan wat zijn geloof hem kostte. 'Dit zijn mijn medailles,' zegt hij, en hij steekt zijn vinger door een van de gaten.

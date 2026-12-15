@@ -8,4 +8,5 @@
   - Franse pagina's spreken de lezer aan met "vous". De Franse naam is Aide à l'Église Martyre (AEM); wettelijke naam blijft Hulp aan de Verdrukte Kerk vzw.
   - Formulieren: zelfde `naam` en veldnamen als de Nederlandse versie (Netlify bundelt ze); keuzewaarden in het Nederlands laten waar dat kan.
   - Controle: `npm run vertalingen`.
-- Het tijdschrift De Stem, de boeken en de meeste video's zijn Nederlandstalig; vermeld "(en néerlandais)" op de Franse site.
+- De Stem en het boek *Een jas met kogelgaten* bestaan ook in het Frans. Een Franse uitgave van De Stem: pdf in `public/pdf/`, en in het content-bestand `fr.pdf` (+ eventueel `fr.cover`). Zonder `fr.pdf` toont de Franse site de Nederlandse pdf met "en néerlandais".
+- *Kalifaat of de kogel* en de meeste video's zijn alleen Nederlandstalig; vermeld "(en néerlandais)" op de Franse site.

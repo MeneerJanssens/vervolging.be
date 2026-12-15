@@ -59,8 +59,17 @@ const tijdschriften = defineCollection({
       cover: image(),
       // De pdf in public/pdf/, bv. "/pdf/2026-05-de-stem.pdf". Wordt getoond in de eigen lezer op /lezen/<bestandsnaam>.
       pdf: z.string().regex(/^\/pdf\/.+\.pdf$/, 'Gebruik de vorm /pdf/<naam>.pdf'),
-      // Het tijdschrift zelf is Nederlandstalig; dit is alleen de vertaalde titel en editie voor de Franse site.
-      fr: z.object({ titel: z.string(), editie: z.string() }).partial().optional(),
+      // Franse site: vertaalde titel/editie, en de Franse uitgave als die er is
+      // (fr.pdf = /pdf/<naam>.pdf, fr.cover = Franse cover). Zonder fr.pdf toont de Franse site de Nederlandse pdf.
+      fr: z
+        .object({
+          titel: z.string(),
+          editie: z.string(),
+          pdf: z.string().regex(/^\/pdf\/.+\.pdf$/, 'Gebruik de vorm /pdf/<naam>.pdf'),
+          cover: image(),
+        })
+        .partial()
+        .optional(),
     }),
 });
 
