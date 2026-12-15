@@ -1,0 +1,122 @@
+---
+// Franse vertaling van src/pages/over-ons/index.astro. Wijzig je de ene, pas dan ook de andere aan.
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import VideoSpeler from '../../../components/VideoSpeler.astro';
+import OproepSteun from '../../../components/OproepSteun.astro';
+import doop from '../../../assets/foto/doop-rivier.jpg';
+import wurmbrand from '../../../assets/foto/richard-en-sabina-wurmbrand.jpg';
+import { vertaal } from '../../../i18n/inhoud';
+
+const entry = await getEntry('videos', 'kameroen-leven-in-vervolging');
+const video = entry && vertaal(entry, 'fr');
+---
+
+<Base titel="Qui nous sommes" beschrijving="Aide à l'Église Martyre (AEM) est une asbl interconfessionnelle qui défend, partout dans le monde, les chrétiens persécutés pour leur foi.">
+  <PaginaKop
+    titel="Qui nous sommes"
+    intro="Aide à l'Église Martyre (AEM, en néerlandais Hulp aan de Verdrukte Kerk) est une asbl interconfessionnelle. Nous nous tenons aux côtés des chrétiens exclus, emprisonnés ou tués à cause de leur foi, et nous donnons à leur voix une place dans l'Église en Belgique."
+    foto={doop}
+    fotoAlt="Un baptême dans une rivière, entouré d'un grand groupe de croyants"
+  />
+
+  <section class="sectie">
+    <div class="wrap twee">
+      <div class="prose">
+        <h2>Ce que nous défendons</h2>
+        <p>
+          Dans de nombreux pays, suivre Jésus a un prix. Parfois c'est un emploi ou une place dans la famille, parfois la liberté, parfois la vie.
+          AEM ne veut pas laisser ces frères et sœurs seuls. Nous leur apportons une aide pratique et spirituelle, et nous les encourageons à rester fidèles au Christ.
+        </p>
+        <p>
+          Nous croyons aussi que leur témoignage a quelque chose à nous dire. Leurs histoires mettent les chrétiens de Belgique au défi de suivre Jésus et de partager l'Évangile, quoi qu'il en coûte.
+        </p>
+      </div>
+      <div class="prose">
+        <h2>Ce que nous croyons</h2>
+        <p>
+          Nos collaborateurs et nos organisations sœurs croient que la Bible est la Parole fiable de Dieu, et que le sacrifice de Jésus-Christ est le seul chemin du salut.
+          C'est dans cette foi que nous nous laissons conduire par Lui.
+        </p>
+        <p>
+          Nous croyons en l'unité du corps du Christ. Si un membre souffre, tous les membres souffrent avec lui (1 Corinthiens 12.26-27).
+          C'est pourquoi les chrétiens de Belgique sont coresponsables de ceux qui souffrent ailleurs pour Son nom.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie sectie-papier">
+    <div class="wrap">
+      <h2>Comment nous aidons</h2>
+      <p class="inleiding">Nous travaillons toujours avec des partenaires locaux et des organisations sœurs. Ils connaissent la situation sur place et savent ce qui est le plus nécessaire.</p>
+      <dl class="hulp">
+        <div>
+          <dt>Soins médicaux</dt>
+          <dd>De nombreux chrétiens sont maltraités ou agressés. Nous payons les soins médicaux pour qu'ils puissent se rétablir.</dd>
+        </div>
+        <div>
+          <dt>Familles de prisonniers</dt>
+          <dd>Celui qui est en prison pour sa foi ne peut plus subvenir aux besoins de sa famille. Nous aidons financièrement, pour que sa femme et ses enfants puissent s'en sortir.</dd>
+        </div>
+        <div>
+          <dt>Chrétiens d'origine musulmane</dt>
+          <dd>Quitter l'islam expose souvent à des menaces de la famille ou de l'entourage. Nous offrons un lieu sûr et un accompagnement pastoral.</dd>
+        </div>
+        <div>
+          <dt>Bibles et formation</dt>
+          <dd>Nous apportons des Bibles là où elles sont interdites ou rares, et nous soutenons la formation de pasteurs.</dd>
+        </div>
+      </dl>
+      <p><a href="/fr/notre-action" class="link-sterk">Voir nos projets</a></p>
+    </div>
+  </section>
+
+  {entry && video && (
+    <section class="sectie">
+      <div class="wrap twee video-rij">
+        <VideoSpeler id={video.youtubeId} titel={video.titel} thumbnail={video.thumbnail} />
+        <div>
+          <h2>{video.titel}</h2>
+          <p>{video.samenvatting}</p>
+          <a href="/fr/temoignages" class="link-sterk">Plus de témoignages</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sectie sectie-nacht">
+    <div class="wrap twee verhaal">
+      <Image src={wurmbrand} alt="Richard et Sabina Wurmbrand" widths={[400, 700]} sizes="(max-width: 56rem) 100vw, 40vw" />
+      <div>
+        <h2>Comment tout a commencé</h2>
+        <p>
+          Le pasteur roumain Richard Wurmbrand a passé quatorze ans dans les prisons communistes parce qu'il continuait à annoncer le Christ.
+          Après sa libération, il a parcouru le monde avec sa femme Sabina pour être la voix de ceux qui n'en avaient pas. C'est aussi de leur témoignage qu'est née AEM.
+        </p>
+        <a href="/fr/qui-sommes-nous/notre-histoire" class="knop knop-lijn">Lire notre histoire</a>
+      </div>
+    </div>
+  </section>
+
+  <OproepSteun />
+</Base>
+
+<style>
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .twee .prose h2 { margin-top: 0; }
+  .hulp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem 3rem; margin: 2.5rem 0; }
+  .hulp div { border-top: 2px solid var(--doorn); padding-top: 1rem; }
+  .hulp dt { font-family: var(--kop); font-weight: 800; font-size: 1.2rem; margin-bottom: 0.4rem; }
+  .hulp dd { margin: 0; color: var(--steen); }
+  .video-rij { align-items: center; }
+  .verhaal { align-items: center; grid-template-columns: 0.7fr 1.3fr; }
+  .verhaal img { width: 100%; max-width: 26rem; border-radius: 4px; filter: grayscale(0.2); }
+  .verhaal p { color: #c9d6e5; font-size: 1.1rem; max-width: 34em; }
+  .verhaal .knop { margin-top: 1rem; }
+  @media (max-width: 56rem) {
+    .twee, .verhaal { grid-template-columns: 1fr; }
+  }
+</style>

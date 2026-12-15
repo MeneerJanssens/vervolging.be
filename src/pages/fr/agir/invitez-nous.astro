@@ -1,0 +1,82 @@
+---
+// Franse vertaling van src/pages/doe-mee/nodig-ons-uit.astro. Wijzig je de ene, pas dan ook de andere aan.
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import Formulier from '../../../components/Formulier.astro';
+import groot from '../../../assets/foto/presentatie-groot-scherm.webp';
+import kinderen from '../../../assets/foto/kinderen-ballonnen.jpg';
+import kerk from '../../../assets/foto/presentatie-kerk.jpg';
+
+const doelgroepen = [
+  { titel: 'Églises et associations', tekst: "Un culte, une soirée de prière ou une réunion d'association sur les chrétiens persécutés. Nous partageons leurs témoignages pour encourager et interpeller votre communauté.", foto: kerk, alt: "Un orateur parle dans une salle d'église" },
+  { titel: 'Jeunes', tekst: "Lors de soirées de jeunes, de camps ou en classe. De manière interactive, avec beaucoup de place pour l'échange. L'histoire d'un jeune de leur âge persécuté pour sa foi fait réfléchir.", foto: groot, alt: "Une présentation d'AEM devant une salle comble" },
+  { titel: 'Enfants', tekst: "La persécution est un sujet difficile pour les enfants. Nous le rendons compréhensible sans le rendre trop lourd, à travers les yeux d'enfants d'ailleurs.", foto: kinderen, alt: 'Des enfants avec des ballons portant le message « Dieu t\'aime »' },
+];
+---
+
+<Base titel="Invitez-nous" beschrijving="Une présentation, une intervention en classe ou un atelier sur les chrétiens persécutés dans votre Église, votre groupe de jeunes ou votre école.">
+  <PaginaKop
+    titel="Invitez-nous"
+    intro="Vous cherchez un sujet inspirant pour votre Église, votre association ou votre école ? Nos collaborateurs viennent volontiers parler des chrétiens persécutés, et de ce que leur histoire a à nous dire ici."
+  />
+
+  <section class="sectie">
+    <div class="wrap">
+      <ul class="groepen">
+        {doelgroepen.map((d) => (
+          <li>
+            <Image src={d.foto} alt={d.alt} widths={[400, 700]} sizes="(max-width: 56rem) 100vw, 33vw" />
+            <h2>{d.titel}</h2>
+            <p>{d.tekst}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sectie sectie-papier" id="demande">
+    <div class="wrap twee">
+      <div>
+        <h2>Demandez une présentation</h2>
+        <p>Dites-nous ce que vous avez en tête. Nous vous contacterons pour en définir ensemble le contenu. Précisez si vous souhaitez une présentation en français ou en néerlandais.</p>
+      </div>
+      <Formulier naam="uitnodiging" knop="Envoyer la demande">
+        <div class="rij">
+          <div class="veld"><label for="u-naam">Nom</label><input id="u-naam" name="naam" type="text" required autocomplete="name" /></div>
+          <div class="veld"><label for="u-org">Église, école ou organisation</label><input id="u-org" name="organisatie" type="text" required /></div>
+        </div>
+        <div class="rij">
+          <div class="veld"><label for="u-email">E-mail</label><input id="u-email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="veld"><label for="u-tel">Téléphone</label><input id="u-tel" name="telefoon" type="tel" autocomplete="tel" /></div>
+        </div>
+        <div class="rij">
+          <div class="veld">
+            <label for="u-groep">Pour qui ?</label>
+            <select id="u-groep" name="doelgroep">
+              <option value="Volwassenen">Adultes</option>
+              <option value="Jongeren">Jeunes</option>
+              <option value="Kinderen">Enfants</option>
+              <option value="Gemengd">Public mixte</option>
+            </select>
+          </div>
+          <div class="veld"><label for="u-gemeente">Localité</label><input id="u-gemeente" name="gemeente" type="text" /></div>
+        </div>
+        <div class="veld">
+          <label for="u-datum">Date ou période souhaitée</label>
+          <input id="u-datum" name="datum" type="text" placeholder="par exemple un dimanche en mars" />
+        </div>
+        <div class="veld"><label for="u-bericht">Votre demande</label><textarea id="u-bericht" name="bericht"></textarea></div>
+      </Formulier>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .groepen { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 2.5rem; }
+  .groepen img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; margin-bottom: 1.25rem; }
+  .groepen h2 { font-size: 1.5rem; }
+  .groepen p { color: var(--steen); }
+  .twee { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  @media (max-width: 56rem) { .groepen, .twee { grid-template-columns: 1fr; } }
+</style>

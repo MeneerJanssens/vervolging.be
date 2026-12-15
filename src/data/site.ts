@@ -21,13 +21,22 @@ export const site = {
   facebook: 'https://www.facebook.com/HVKAEM/',
   // TODO: YouTube-kanaal-URL aanvullen
   youtube: '',
-  // Leeg = de Franse links blijven verborgen. Vul 'https://www.persecution.be' in zodra de Franse site online staat.
-  fransVersie: '',
+  // Franse versie (onder /fr/, persecution.be stuurt daarheen door)
+  fr: {
+    naam: "Aide à l'Église Martyre",
+    kort: 'AEM',
+    rechtsvorm: 'asbl',
+    tagline: 'La voix des chrétiens persécutés',
+    // De rekening en de vzw blijven dezelfde; ook de mededeling (voor de boekhouding).
+  },
+  // Het Franse domein (alleen voor documentatie en doorverwijzing in netlify.toml)
+  fransDomein: 'https://persecution.be',
   goatcounter: 'https://hvk.goatcounter.com/count',
 };
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
 
+// Menu per taal. Een nieuwe pagina ook in src/i18n/index.ts (paginas) zetten.
 export const navigatie: NavItem[] = [
   {
     label: 'Over ons',
@@ -53,4 +62,31 @@ export const navigatie: NavItem[] = [
   { label: 'Getuigenissen', href: '/getuigenissen' },
   { label: 'Agenda', href: '/agenda' },
   { label: 'De Stem', href: '/de-stem' },
+];
+
+export const navigatieFr: NavItem[] = [
+  {
+    label: 'Qui sommes-nous',
+    href: '/fr/qui-sommes-nous',
+    children: [
+      { label: 'Qui nous sommes', href: '/fr/qui-sommes-nous' },
+      { label: 'Notre histoire', href: '/fr/qui-sommes-nous/notre-histoire' },
+      { label: 'Devenir bénévole', href: '/fr/qui-sommes-nous/devenir-benevole' },
+    ],
+  },
+  { label: 'Notre action', href: '/fr/notre-action' },
+  {
+    label: 'Agir',
+    href: '/fr/agir',
+    children: [
+      { label: 'Priez avec nous', href: '/fr/agir/priez-avec-nous' },
+      { label: 'Écrivez une carte', href: '/fr/agir/ecrivez-une-carte' },
+      { label: 'Une Bible pour chacun', href: '/fr/agir/une-bible-pour-chacun' },
+      { label: 'Livre gratuit', href: '/fr/agir/livre-gratuit' },
+      { label: 'Invitez-nous', href: '/fr/agir/invitez-nous' },
+    ],
+  },
+  { label: 'Témoignages', href: '/fr/temoignages' },
+  { label: 'Agenda', href: '/fr/agenda' },
+  { label: 'Magazine', href: '/fr/magazine' },
 ];

@@ -1,0 +1,126 @@
+---
+// Franse vertaling van src/pages/noord-korea.astro. Wijzig je de ene, pas dan ook de andere aan.
+import Base from '../../layouts/Base.astro';
+import Formulier from '../../components/Formulier.astro';
+import { site } from '../../data/site';
+---
+
+<Base titel="Lumière dans les ténèbres de la Corée du Nord" beschrijving="Les 2 et 3 octobre 2027, Eric Foley et un chrétien de Corée du Nord parlent dans des Églises de toute la Belgique de la foi dans le pays le plus fermé au monde.">
+  <section class="korea">
+    <div class="wrap">
+      <p class="datum"><time datetime="2027-10-02">2</time> et <time datetime="2027-10-03">3 octobre 2027</time>, plusieurs lieux en Belgique</p>
+      <h1>Lumière dans les ténèbres de la Corée du Nord</h1>
+      <p class="inleiding">Une histoire de foi, de courage et de persévérance, à entendre pour la première fois en Belgique.</p>
+      <div class="knoppen">
+        <a href="#inscription" class="knop knop-doorn">Tenez-moi informé</a>
+        <a href="#eglise-hote" class="knop knop-lijn">Notre Église veut accueillir une rencontre</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="wrap twee">
+      <div class="prose">
+        <h2>Être chrétien en Corée du Nord</h2>
+        <p>Peur, oppression et injustice. En Corée du Nord, être chrétien ne va pas de soi. Celui qui est surpris avec une Bible risque le camp de travail, et souvent toute sa famille est punie avec lui.</p>
+        <p>Pourtant, la lumière de l'Évangile continue de briller, même dans le lieu le plus sombre. Les 2 et 3 octobre 2027, nous organisons des rencontres en plusieurs lieux de Belgique. Nous écouterons des récits bouleversants et découvrirons comment Dieu est à l'œuvre, là aussi.</p>
+      </div>
+      <div>
+        <h2>Les orateurs</h2>
+        <dl class="sprekers">
+          <div>
+            <dt>Eric Foley</dt>
+            <dd>Eric Foley s'engage depuis des années pour les chrétiens nord-coréens. Avec sa femme, il mène des initiatives pour atteindre les Nord-Coréens avec l'Évangile, diffuser des Bibles et soutenir l'Église persécutée.</dd>
+          </div>
+          <div>
+            <dt>Un invité de Corée du Nord</dt>
+            <dd>Nous espérons aussi accueillir un chrétien de Corée du Nord, qui racontera à partir de sa propre expérience la foi et la persécution. Pour des raisons de sécurité, nous ne communiquons pas son nom.</dd>
+          </div>
+        </dl>
+        <p class="noot">Les lieux, les horaires et la venue de l'invité nord-coréen seront confirmés plus tard.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie sectie-papier" id="inscription">
+    <div class="wrap twee">
+      <div>
+        <h2>Vous voulez être présent ?</h2>
+        <p>Laissez-nous vos coordonnées. Dès que le programme sera fixé, nous vous dirons où et quand les rencontres ont lieu. Sans aucun engagement.</p>
+      </div>
+      <Formulier naam="noord-korea" knop="Tenez-moi informé">
+        <div class="rij">
+          <div class="veld"><label for="k-naam">Nom</label><input id="k-naam" name="naam" type="text" required autocomplete="name" /></div>
+          <div class="veld"><label for="k-email">E-mail</label><input id="k-email" name="email" type="email" required autocomplete="email" /></div>
+        </div>
+        <div class="rij">
+          <div class="veld">
+            <label for="k-provincie">Province</label>
+            <select id="k-provincie" name="provincie">
+              <option>Bruxelles</option>
+              <option>Brabant wallon</option>
+              <option>Hainaut</option>
+              <option>Liège</option>
+              <option>Luxembourg</option>
+              <option>Namur</option>
+              <option>Brabant flamand</option>
+              <option>Anvers</option>
+              <option>Limbourg</option>
+              <option>Flandre-Orientale</option>
+              <option>Flandre-Occidentale</option>
+              <option>France</option>
+            </select>
+          </div>
+          <div class="veld"><label for="k-aantal">Combien de personnes ?</label><input id="k-aantal" name="aantal" type="number" min="1" value="1" /></div>
+        </div>
+      </Formulier>
+    </div>
+  </section>
+
+  <section class="sectie sectie-nacht" id="eglise-hote">
+    <div class="wrap twee">
+      <div>
+        <h2>Une rencontre dans votre Église ?</h2>
+        <p>Vous êtes pasteur ou responsable d'Église, ou vous êtes engagé dans une organisation chrétienne ? Nous cherchons des Églises prêtes à ouvrir leurs portes le 2 ou le 3 octobre 2027 pour une rencontre sur la Corée du Nord.</p>
+        <p>Proposez votre lieu sans engagement. Ensemble, nous verrons ce qui est possible et établirons un programme. Vous préférez écrire ? Contactez-nous à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+      <Formulier naam="noord-korea-gastkerk" knop="Proposer notre Église">
+        <div class="rij">
+          <div class="veld"><label for="g-naam">Nom</label><input id="g-naam" name="naam" type="text" required autocomplete="name" /></div>
+          <div class="veld"><label for="g-kerk">Église ou organisation</label><input id="g-kerk" name="kerk" type="text" required /></div>
+        </div>
+        <div class="rij">
+          <div class="veld"><label for="g-email">E-mail</label><input id="g-email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="veld"><label for="g-gemeente">Localité</label><input id="g-gemeente" name="gemeente" type="text" required /></div>
+        </div>
+        <div class="veld"><label for="g-bericht">Remarques</label><textarea id="g-bericht" name="bericht" placeholder="Par exemple la taille de la salle ou le jour qui vous convient le mieux"></textarea></div>
+      </Formulier>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .korea {
+    background:
+      radial-gradient(ellipse 60% 70% at 85% 40%, rgb(255 214 140 / 0.22), transparent 70%),
+      var(--nacht);
+    color: #dfe7f1;
+    padding-block: clamp(4.5rem, 12vw, 9rem);
+    border-bottom: 6px solid var(--doorn);
+  }
+  .korea h1 { color: var(--wit); font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 12ch; }
+  .korea .inleiding { color: #c3d1e2; }
+  .datum { font-family: var(--kop); font-weight: 700; color: #ffd68c; margin-bottom: 1.25rem; }
+  .korea .knop-lijn { color: var(--wit); }
+  .korea .knop-lijn:hover { background: var(--wit); color: var(--nacht); border-color: var(--wit); }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .twee .prose h2 { margin-top: 0; }
+  .sprekers { margin: 1.5rem 0; display: grid; gap: 1.5rem; }
+  .sprekers div { border-top: 2px solid var(--doorn); padding-top: 0.9rem; }
+  .sprekers dt { font-family: var(--kop); font-weight: 800; font-size: 1.2rem; margin-bottom: 0.3rem; }
+  .sprekers dd { margin: 0; color: var(--steen); }
+  .noot { font-size: 0.95rem; color: var(--steen); }
+  .sectie-nacht :global(.privacy-noot) { color: #9fb2c9; }
+  .sectie-nacht :global(.veld label), .sectie-nacht :global(.veld legend) { color: var(--wit); }
+  @media (max-width: 56rem) { .twee { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,101 @@
+---
+// Franse vertaling van src/pages/agenda.astro. Wijzig je de ene, pas dan ook de andere aan.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import VideoSpeler from '../../components/VideoSpeler.astro';
+import { eindIso, periode, vandaagIso } from '../../lib/datum';
+import { lokaal } from '../../i18n';
+import { vertaal } from '../../i18n/inhoud';
+
+const vandaag = vandaagIso();
+const alle = (await getCollection('evenementen', (e) => !e.data.concept)).map((e) => ({ ...e, data: vertaal(e, 'fr') }));
+const komend = alle.filter((e) => eindIso(e) >= vandaag).sort((a, b) => +a.data.datum - +b.data.datum);
+const voorbij = alle.filter((e) => eindIso(e) < vandaag).sort((a, b) => +b.data.datum - +a.data.datum);
+
+const videos = await getCollection('videos');
+const videoVoor = (id?: string) => {
+  const v = id ? videos.find((x) => x.data.youtubeId === id) : undefined;
+  return v && vertaal(v, 'fr');
+};
+---
+
+<Base titel="Agenda" beschrijving="Les prochaines rencontres d'Aide à l'Église Martyre et un retour sur les événements passés.">
+  <PaginaKop titel="Agenda" intro="Des rencontres où des chrétiens persécutés prennent eux-mêmes la parole. Venez écouter, prier et rencontrer." />
+
+  <section class="sectie">
+    <div class="wrap">
+      <h2>Prochainement</h2>
+      <p class="leeg" hidden={komend.length > 0}>Aucun événement n'est prévu pour le moment. Vous souhaitez inviter AEM dans votre Église ? <a href="/fr/agir/invitez-nous">Demandez une présentation</a>.</p>
+      {komend.length > 0 && (
+        <ul class="events">
+          {komend.map((e) => (
+            <li class="event komend" data-einde={eindIso(e)}>
+              <p class="datum">{periode(e.data.datum, e.data.einddatum, 'fr')}</p>
+              <div>
+                <h3>{e.data.titel}</h3>
+                {e.data.plaats && <p class="plaats">{e.data.plaats}</p>}
+                <p>{e.data.samenvatting}</p>
+                {e.data.link && <a href={lokaal(e.data.link, 'fr')} class="knop knop-doorn">{e.data.linkTekst ?? 'Plus d’infos'}</a>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  {voorbij.length > 0 && (
+    <section class="sectie sectie-papier">
+      <div class="wrap">
+        <h2>Rétrospective</h2>
+        <ul class="events">
+          {voorbij.map((e) => {
+            const v = videoVoor(e.data.video);
+            return (
+              <li class="event">
+                <p class="datum">{periode(e.data.datum, e.data.einddatum, 'fr')}</p>
+                <div class:list={{ 'met-media': v || e.data.foto }}>
+                  <div>
+                    <h3>{e.data.titel}</h3>
+                    {e.data.plaats && <p class="plaats">{e.data.plaats}</p>}
+                    <p>{e.data.samenvatting}</p>
+                  </div>
+                  {v ? <VideoSpeler id={v.youtubeId} titel={v.titel} thumbnail={v.thumbnail} />
+                    : e.data.foto && <Image src={e.data.foto} alt={e.data.fotoAlt ?? ''} widths={[400, 700]} sizes="(max-width: 56rem) 100vw, 30vw" />}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  // Verberg evenementen die voorbij zijn sinds de laatste build.
+  const vandaag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Brussels' });
+  const komend = [...document.querySelectorAll<HTMLElement>('.event.komend')];
+  komend.forEach((el) => { if ((el.dataset.einde ?? '') < vandaag) el.hidden = true; });
+  if (komend.length && komend.every((el) => el.hidden)) {
+    const leeg = document.querySelector<HTMLElement>('.leeg');
+    if (leeg) leeg.hidden = false;
+  }
+</script>
+
+<style>
+  .events { list-style: none; padding: 0; margin: 2rem 0 0; }
+  .event { display: grid; grid-template-columns: 13rem 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--lijn); }
+  .datum { font-family: var(--kop); font-weight: 800; font-size: 1.25rem; line-height: 1.25; color: var(--doorn); }
+  .event h3 { font-size: 1.5rem; }
+  .plaats { font-family: var(--kop); font-weight: 600; color: var(--steen); margin-top: -0.5rem; }
+  .event .knop { margin-top: 1rem; }
+  .met-media { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  .met-media img { width: 100%; border-radius: 3px; }
+  .leeg { color: var(--steen); }
+  @media (max-width: 56rem) {
+    .event, .met-media { grid-template-columns: 1fr; gap: 0.75rem; }
+  }
+</style>

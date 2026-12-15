@@ -1,0 +1,40 @@
+---
+// Franse vertaling van src/pages/doe-mee/iedereen-een-bijbel.astro. Wijzig je de ene, pas dan ook de andere aan.
+import Base from '../../../layouts/Base.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import Citaat from '../../../components/Citaat.astro';
+import OproepSteun from '../../../components/OproepSteun.astro';
+import foto from '../../../assets/foto/pakistan-meisje-kinderbijbel.jpg';
+---
+
+<Base titel="Une Bible pour chacun" beschrijving="AEM aide à apporter des Bibles aux chrétiens des pays où la Parole de Dieu est interdite ou difficile à obtenir.">
+  <PaginaKop
+    titel="Une Bible pour chaque croyant"
+    intro="Il est possible de donner à chaque chrétien au monde sa propre Bible. C'est à cela que nous travaillons, surtout dans les pays où les croyants sont persécutés pour leur foi."
+    foto={foto}
+    fotoAlt="Une fille dans une briqueterie tient fièrement une Bible pour enfants en ourdou"
+    fotoPositie="50% 35%"
+  />
+
+  <section class="sectie">
+    <div class="wrap twee">
+      <div class="prose">
+        <h2>Aucun lieu n'est trop loin</h2>
+        <p>Aucun chemin n'est trop long et aucun risque trop grand quand des frères et sœurs ont faim de la Parole de Dieu. Dans certains pays, la Bible est interdite. Elle y est introduite clandestinement, et cela fortifie l'Église.</p>
+        <h2>Des Bibles en première ligne</h2>
+        <p>Ce travail est souvent difficile, dangereux et illégal. Pourtant, des hommes et des femmes courageux prennent la route, pour que la Parole de Dieu atteigne des personnes qui sinon ne l'auraient jamais entre les mains.</p>
+        <p>Priez-vous avec nous pour que les Bibles soient distribuées en sécurité dans les régions les plus difficiles du monde ?</p>
+      </div>
+      <Citaat wie="Richard Wurmbrand">Je ne croirais pas en la Bible si elle ne valait pas la peine d'être introduite clandestinement partout, au plus grand risque.</Citaat>
+    </div>
+  </section>
+
+
+  <OproepSteun titel="Offrez une Bible" />
+</Base>
+
+<style>
+  .twee { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .twee .prose h2:first-child { margin-top: 0; }
+  @media (max-width: 56rem) { .twee { grid-template-columns: 1fr; } }
+</style>

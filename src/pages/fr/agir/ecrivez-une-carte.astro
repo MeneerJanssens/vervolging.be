@@ -1,0 +1,83 @@
+---
+// Franse vertaling van src/pages/doe-mee/bemoedig-iemand.astro. Wijzig je de ene, pas dan ook de andere aan.
+import Base from '../../../layouts/Base.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import Citaat from '../../../components/Citaat.astro';
+import foto from '../../../assets/foto/gevangen-christenen.webp';
+import { Image } from 'astro:assets';
+import gevangene from '../../../assets/foto/gevangene-bhutan.webp';
+
+const lijst = 'https://www.sdok.nl/wat-kan-ik-doen/bemoedig/stuur-een-kaart';
+const tips = 'https://www.sdok.nl/wat-kan-ik-doen/bemoedig/schrijftips';
+---
+
+<Base titel="Écrivez une carte" beschrijving="Encouragez un chrétien persécuté ou un prisonnier avec une carte envoyée de Belgique. Voici comment le faire en toute sécurité.">
+  <PaginaKop
+    titel="Écrivez une carte"
+    intro="Une carte envoyée de Belgique vous coûte un quart d'heure et un timbre. Pour un chrétien en prison, ou pour la famille restée seule, elle peut tout changer."
+    foto={foto}
+    fotoAlt="Des chrétiens derrière les barreaux de différentes prisons"
+  />
+
+  <section class="sectie">
+    <div class="wrap twee">
+      <div>
+        <h2>Pourquoi une carte aide</h2>
+        <dl class="redenen">
+          <div><dt>Elle montre aux autorités que nous restons attentifs</dt><dd>Une pile de courrier venu de l'étranger fait comprendre aux autorités que le monde connaît ce prisonnier et se soucie de lui ou d'elle.</dd></div>
+          <div><dt>Elle témoigne de l'amour</dt><dd>Une carte est un signe concret que les disciples de Jésus du monde entier sont unis.</dd></div>
+          <div><dt>Elle rappelle</dt><dd>Celui qui est enfermé se sent souvent seul. Une carte lui dit : tu n'es pas oublié.</dd></div>
+        </dl>
+      </div>
+      <div class="citaat-blok">
+        <Image src={gevangene} alt="Un homme souriant, avec une barre noire sur les yeux pour le rendre méconnaissable" widths={[400, 700]} sizes="(max-width: 56rem) 100vw, 40vw" />
+        <Citaat wie="Han" waar="pasteur au Bhoutan">Chaque carte ou lettre que reçoit un prisonnier ou sa famille est un cadeau précieux.</Citaat>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie sectie-papier">
+    <div class="wrap">
+      <h2>Écrire en toute sécurité</h2>
+      <p class="inleiding">Votre carte peut aider son destinataire, mais aussi lui causer des ennuis. Respectez donc ces trois règles.</p>
+      <ul class="regels">
+        <li>
+          <h3>Ne citez aucune organisation</h3>
+          <p>Ne mentionnez nulle part le nom d'AEM ou d'une autre organisation, ni sur la carte ni sur l'enveloppe.</p>
+        </li>
+        <li>
+          <h3>Ne donnez pas votre adresse</h3>
+          <p>Vous pouvez indiquer votre prénom, la date et « Belgium ». Pas votre adresse complète.</p>
+        </li>
+        <li>
+          <h3>N'écrivez rien d'offensant</h3>
+          <p>Évitez tout ce que les autorités pourraient lire comme une critique ou une insulte. Parlez de consolation, d'espérance et de prière.</p>
+        </li>
+      </ul>
+      <p>Vous trouverez d'autres conseils d'écriture chez notre organisation sœur néerlandaise SDOK (en néerlandais). <a href={tips} rel="noopener">Voir les conseils</a>.</p>
+    </div>
+  </section>
+
+  <section class="sectie sectie-nacht">
+    <div class="wrap">
+      <h2>À qui écrire ?</h2>
+      <p class="inleiding">SDOK tient à jour une liste de chrétiens persécutés et de prisonniers que vous pouvez encourager, avec leur histoire et leur adresse (en néerlandais).</p>
+      <div class="knoppen">
+        <a href={lijst} class="knop knop-doorn" rel="noopener">Voir la liste chez SDOK</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .citaat-blok img { width: 100%; max-width: 30rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; margin-bottom: 2.5rem; }
+  .twee { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .redenen { margin: 1.5rem 0 0; display: grid; gap: 1.5rem; }
+  .redenen div { border-top: 2px solid var(--doorn); padding-top: 0.9rem; }
+  .redenen dt { font-family: var(--kop); font-weight: 800; font-size: 1.15rem; margin-bottom: 0.3rem; }
+  .redenen dd { margin: 0; color: var(--steen); }
+  .regels { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2rem 3rem; }
+  .regels li { border-top: 2px solid var(--doorn); padding-top: 1rem; }
+  .regels p { color: var(--steen); }
+  @media (max-width: 56rem) { .twee { grid-template-columns: 1fr; } }
+</style>

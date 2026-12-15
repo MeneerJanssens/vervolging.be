@@ -1,0 +1,108 @@
+---
+// Franse vertaling van src/pages/steun-ons.astro. Wijzig je de ene, pas dan ook de andere aan.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import foto from '../../assets/foto/gemeente-afrika.jpg';
+import { betaalQrSvg } from '../../lib/betaalqr';
+
+const qr = await betaalQrSvg();
+---
+
+<Base titel="Soutenez-nous" beschrijving="Soutenez les chrétiens persécutés par un don à Aide à l'Église Martyre, ponctuel ou mensuel.">
+  <section class="steun">
+    <div class="wrap steun-raster">
+      <div>
+        <h1>Soutenez les chrétiens persécutés</h1>
+        <p class="inleiding">
+          AEM vit entièrement de dons. Grâce à votre soutien, nous pouvons vraiment aider nos frères et sœurs : aide d'urgence, soins médicaux, Bibles et soutien aux familles de prisonniers. Nous vous en sommes profondément reconnaissants.
+        </p>
+      </div>
+      <Image src={foto} alt="Une Église chrétienne en Afrique devant son bâtiment" widths={[500, 800]} sizes="(max-width: 56rem) 100vw, 40vw" loading="eager" />
+    </div>
+  </section>
+
+  <section class="sectie">
+    <div class="wrap manieren">
+      <article class="manier">
+        <h2>Virement</h2>
+        <p>Versez votre don sur le compte d'AEM. Vous pouvez le faire une fois, ou chaque mois par un ordre permanent dans votre application bancaire.</p>
+        <div class="betalen">
+        <div class="gegevens">
+        <dl class="rekening">
+          <div><dt>Au nom de</dt><dd>{site.naam} {site.rechtsvorm}</dd></div>
+          <div><dt>IBAN</dt><dd class="iban">{site.iban}</dd></div>
+          <div><dt>BIC</dt><dd>{site.bic}</dd></div>
+          <div><dt>Communication</dt><dd>{site.mededeling}</dd></div>
+        </dl>
+        <button type="button" class="knop knop-lijn kopieer" data-iban={site.iban.replace(/\s/g, '')}>Copier l'IBAN</button>
+        <p class="gekopieerd" role="status" aria-live="polite"></p>
+        </div>
+        <figure class="qr">
+          <div class="qr-code" role="img" aria-label={`Code QR de paiement pour un virement vers ${site.iban} avec la communication ${site.mededeling}`} set:html={qr} />
+          <figcaption>
+            <strong>Scannez avec votre application bancaire</strong>
+            Le numéro de compte, le nom et la communication sont déjà remplis. Vous choisissez vous-même le montant.
+          </figcaption>
+        </figure>
+        </div>
+        <p class="noot-naam">Le compte est au nom légal de notre asbl, {site.naam} (Aide à l'Église Martyre).</p>
+      </article>
+
+      <article class="manier">
+        <h2>Donner en ligne</h2>
+        <p>Vous préférez donner en ligne ? C'est possible, rapidement et en toute sécurité, via notre page Ko-fi.</p>
+        <a href={site.kofi} class="knop knop-doorn" rel="noopener">Donner via Ko-fi</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sectie sectie-papier">
+    <div class="wrap-smal prose">
+      <h2>Don mensuel</h2>
+      <p>Un don mensuel régulier nous donne la sécurité de bien planifier notre action et de soutenir nos partenaires plus longtemps. Chaque montant fait une différence durable.</p>
+      <h2>Bon à savoir</h2>
+      <p>AEM ne peut pas délivrer d'attestations fiscales. Votre don n'est donc pas déductible fiscalement. Nous n'en sommes que plus reconnaissants pour votre soutien.</p>
+      <p>Des questions sur votre don ? Écrivez-nous à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelector<HTMLButtonElement>('.kopieer')?.addEventListener('click', async (e) => {
+    const knop = e.currentTarget as HTMLButtonElement;
+    const status = document.querySelector('.gekopieerd');
+    try {
+      await navigator.clipboard.writeText(knop.dataset.iban ?? '');
+      if (status) status.textContent = 'IBAN copié.';
+    } catch {
+      if (status) status.textContent = "La copie n'a pas fonctionné. Sélectionnez le numéro et copiez-le vous-même.";
+    }
+  });
+</script>
+
+<style>
+  .steun { background: var(--nacht); color: #dfe7f1; padding-block: clamp(3rem, 7vw, 5.5rem); border-bottom: 6px solid var(--doorn); }
+  .steun h1 { color: var(--wit); max-width: 12ch; }
+  .steun .inleiding { color: #c3d1e2; }
+  .steun-raster { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .steun-raster img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+  .manieren { display: grid; grid-template-columns: 1.5fr 0.7fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .manier { border-top: 4px solid var(--doorn); padding-top: 1.5rem; }
+  .rekening { margin: 1.5rem 0; display: grid; gap: 0.75rem; }
+  .rekening div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; align-items: baseline; }
+  .rekening dt { font-family: var(--kop); font-weight: 600; font-size: 0.9rem; color: var(--steen); }
+  .rekening dd { margin: 0; font-family: var(--kop); font-weight: 700; }
+  .rekening .iban { white-space: nowrap; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; letter-spacing: 0.02em; color: var(--blauw); }
+  .gekopieerd { font-size: 0.92rem; color: var(--steen); min-height: 1.5em; margin-top: 0.5rem; }
+  .betalen { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem clamp(2rem, 4vw, 3rem); }
+  .gegevens { flex: 1 1 auto; }
+  .qr { flex: 0 0 11rem; margin: 1.5rem 0 0; }
+  .qr-code { background: var(--wit); padding: 0.5rem; border: 1px solid var(--lijn); border-radius: 4px; }
+  .qr-code :global(svg) { display: block; width: 100%; height: auto; }
+  .qr figcaption { color: var(--steen); font-size: 0.9rem; line-height: 1.45; margin-top: 0.75rem; }
+  .qr figcaption strong { display: block; color: var(--inkt); font-family: var(--kop); margin-bottom: 0.2rem; }
+  @media (max-width: 56rem) { .steun-raster, .manieren { grid-template-columns: 1fr; } }
+  @media (max-width: 30rem) { .rekening div { grid-template-columns: 1fr; gap: 0; } }
+  .noot-naam { margin-top: 1.25rem; font-size: 0.92rem; color: var(--steen); }
+</style>

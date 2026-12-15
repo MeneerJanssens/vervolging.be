@@ -43,4 +43,21 @@ Kopieer een bestand in `src/content/projecten/`. Zet `status: afgerond` en het j
 De zeven formulieren worden bij de eerste deploy automatisch herkend. In Netlify: **Project configuration → Notifications → Emails and webhooks → Form submission notifications** om inzendingen naar info@hvk-aem.be te laten sturen. Het gratis plan dekt 100 inzendingen per maand.
 
 ## Franse versie
-Komt later onder `src/pages/fr/`. In `netlify.toml` staat al de (uitgeschakelde) regel die persecution.be naar `/fr/` laat wijzen.
+De site is tweetalig: Nederlands op `/`, Frans op `/fr/`. Rechtsboven (op gsm naast het menu) staat een knop **FR / NL** die naar dezelfde pagina in de andere taal gaat.
+
+| Wat | Waar |
+|---|---|
+| Franse pagina's | `src/pages/fr/` (bovenaan elke pagina staat welke Nederlandse pagina erbij hoort) |
+| Welke pagina bij welke hoort (voor de taalknop en Google) | `src/i18n/index.ts` |
+| Menu, voettekst, knoppen | `src/i18n/ui.ts` en `navigatieFr` in `src/data/site.ts` |
+| Franse naam (Aide à l'Église Martyre) | `src/data/site.ts` |
+| Vertaling van projecten, agenda, video's, boeken, De Stem | in hetzelfde bestand onder `fr:` |
+
+**Afspraak:** elke nieuwe of gewijzigde tekst krijgt meteen ook een Franse vertaling, in dezelfde wijziging. Ontbreekt er een, dan toont de Franse site de Nederlandse tekst.
+`npm run vertalingen` (draait ook bij elke build) meldt pagina's of content zonder Franse versie, en Franse pagina's die ouder zijn dan hun Nederlandse.
+
+## Domeinen
+- **vervolging.be** is het hoofddomein. `site` in `astro.config.mjs`, de sitemap en `public/robots.txt` gebruiken het al.
+- **persecution.be** stuurt bezoekers (met een 301) naar `https://vervolging.be/fr/...` (regels bovenaan `netlify.toml`).
+
+Wat je zelf moet doen bij de overstap staat in de pull request "Franse versie en domeinen".

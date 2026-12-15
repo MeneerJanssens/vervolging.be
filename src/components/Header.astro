@@ -1,22 +1,29 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo/hvk-logo.png';
-import { navigatie, site } from '../data/site';
 import { nettePad } from '../lib/pad';
+import { taalVan } from '../i18n';
+import { ui } from '../i18n/ui';
 
+interface Props { andereTaal: string }
 const pad = nettePad(Astro.url.pathname);
+const taal = taalVan(pad);
+const t = ui[taal];
+const navigatie = t.navigatie;
+const start = taal === 'fr' ? '/fr' : '/';
+const { andereTaal } = Astro.props;
 // 'page' = deze pagina; 'true' = een pagina binnen deze rubriek
-const actief = (href: string) => (pad === href ? 'page' : href !== '/' && pad.startsWith(href + '/') ? 'true' : undefined);
+const actief = (href: string) => (pad === href ? 'page' : href !== start && pad.startsWith(href + '/') ? 'true' : undefined);
 ---
 
 <header class="kop">
   <div class="wrap kop-binnen">
-    <a href="/" class="merk" aria-label={`${site.naam}, naar de startpagina`}>
+    <a href={start} class="merk" aria-label={t.naarStart}>
       <Image src={logo} alt="" width={112} height={113} class="merk-logo" loading="eager" />
-      <span class="merk-tekst">Hulp aan de<br />Verdrukte Kerk</span>
+      <span class="merk-tekst">{t.merkTekst[0]}<br />{t.merkTekst[1]}</span>
     </a>
 
-    <nav class="nav-groot" aria-label="Hoofdmenu">
+    <nav class="nav-groot" aria-label={t.hoofdmenu}>
       <ul>
         {navigatie.map((item) => (
           <li class:list={['nav-item', { 'heeft-sub': item.children }]}>
@@ -34,13 +41,15 @@ const actief = (href: string) => (pad === href ? 'page' : href !== '/' && pad.st
     </nav>
 
     <div class="kop-acties">
-      {site.fransVersie && <a href={site.fransVersie} class="taal" hreflang="fr" lang="fr" title="Version française">FR</a>}
-      <a href="/steun-ons" class="knop knop-doorn knop-steun">Steun ons</a>
+      <a href={andereTaal} class="taal" hreflang={t.andereTaal.lang} lang={t.andereTaal.lang} title={t.andereTaal.label} aria-label={t.andereTaal.label}>{t.andereTaal.kort}</a>
+      <a href={t.steunHref} class="knop knop-doorn knop-steun">{t.steunOns}</a>
     </div>
 
+    <a href={andereTaal} class="taal taal-klein" hreflang={t.andereTaal.lang} lang={t.andereTaal.lang} title={t.andereTaal.label} aria-label={t.andereTaal.label}>{t.andereTaal.kort}</a>
+
     <details class="nav-klein">
-      <summary><span class="sr-only">Menu openen</span><span aria-hidden="true" class="hamburger"></span></summary>
-      <nav aria-label="Menu">
+      <summary><span class="sr-only">{t.menuOpenen}</span><span aria-hidden="true" class="hamburger"></span></summary>
+      <nav aria-label={t.menu}>
         <ul>
           {navigatie.map((item) => (
             <li>
@@ -52,10 +61,10 @@ const actief = (href: string) => (pad === href ? 'page' : href !== '/' && pad.st
               )}
             </li>
           ))}
-          <li><a href="/contact">Contact</a></li>
-          {site.fransVersie && <li><a href={site.fransVersie} lang="fr">Version française</a></li>}
+          <li><a href={t.contactHref}>{t.contact}</a></li>
+          <li><a href={andereTaal} hreflang={t.andereTaal.lang} lang={t.andereTaal.lang}>{t.andereTaal.label}</a></li>
         </ul>
-        <a href="/steun-ons" class="knop knop-doorn">Steun ons</a>
+        <a href={t.steunHref} class="knop knop-doorn">{t.steunOns}</a>
       </nav>
     </details>
   </div>
@@ -157,11 +166,12 @@ const actief = (href: string) => (pad === href ? 'page' : href !== '/' && pad.st
   .taal:hover { color: var(--blauw); }
   .knop-steun { padding: 0.8em 1.25em; }
 
-  .nav-klein { display: none; }
+  .nav-klein, .taal-klein { display: none; }
 
   @media (max-width: 68rem) {
     .nav-groot, .kop-acties { display: none; }
-    .nav-klein { display: block; margin-left: auto; }
+    .taal-klein { display: block; margin-left: auto; padding: 0.75rem; }
+    .nav-klein { display: block; }
     .nav-klein summary {
       list-style: none;
       cursor: pointer;

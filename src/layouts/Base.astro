@@ -6,6 +6,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { nettePad } from '../lib/pad';
+import { taalVan, tegenhanger, talen } from '../i18n';
+import { ui } from '../i18n/ui';
 
 interface Props {
   titel: string;
@@ -13,17 +15,27 @@ interface Props {
   afbeelding?: string;
   /** true = niet opnemen in zoekmachines (bv. de bedankpagina) */
   noindex?: boolean;
+  /** Adres van deze pagina in de andere taal, als het niet in src/i18n/index.ts staat */
+  andereTaal?: string;
 }
 
-const { titel, beschrijving = 'Hulp aan de Verdrukte Kerk (HVK) staat naast christenen die om hun geloof vervolgd worden: met praktische hulp, gebed en een stem in België.', afbeelding, noindex = false } = Astro.props;
 const pad = nettePad(Astro.url.pathname);
-const volleTitel = pad === '/' ? `${site.naam} | ${site.tagline}` : `${titel} | ${site.kort}`;
+const taal = taalVan(pad);
+const t = ui[taal];
+const { titel, beschrijving = t.beschrijving, afbeelding, noindex = false } = Astro.props;
+const isStart = pad === '/' || pad === '/fr';
+const volleTitel = isStart ? `${t.naam} | ${t.tagline}` : `${titel} | ${t.kort}`;
 const canonical = new URL(pad, Astro.site);
-const ogBeeld = afbeelding ? new URL(afbeelding, Astro.site) : new URL('/og-hvk.jpg', Astro.site);
+const ogBeeld = afbeelding ? new URL(afbeelding, Astro.site) : new URL(t.ogBeeld, Astro.site);
+// Dezelfde pagina in elke taal (voor zoekmachines)
+const versies = talen.map((l) => ({
+  taal: l,
+  href: new URL(l === taal ? pad : (Astro.props.andereTaal ?? tegenhanger(pad, l)), Astro.site),
+}));
 ---
 
 <!doctype html>
-<html lang="nl-BE">
+<html lang={taal === 'fr' ? 'fr-BE' : 'nl-BE'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,17 +45,13 @@ const ogBeeld = afbeelding ? new URL(afbeelding, Astro.site) : new URL('/og-hvk.
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
-    {/* Zodra de Franse site er is: per pagina naar de Franse tegenhanger verwijzen (en omgekeerd). */}
-    {site.fransVersie && pad === '/' && (
-      <>
-        <link rel="alternate" hreflang="nl-BE" href={canonical} />
-        <link rel="alternate" hreflang="fr-BE" href={site.fransVersie} />
-      </>
-    )}
+    {!noindex && versies.map((v) => <link rel="alternate" hreflang={`${v.taal}-BE`} href={v.href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={versies[0].href} />}
     <meta name="theme-color" content="#0a2342" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="nl_BE" />
-    <meta property="og:site_name" content={site.naam} />
+    <meta property="og:locale" content={taal === 'fr' ? 'fr_BE' : 'nl_BE'} />
+    <meta property="og:locale:alternate" content={taal === 'fr' ? 'nl_BE' : 'fr_BE'} />
+    <meta property="og:site_name" content={t.naam} />
     <meta property="og:title" content={volleTitel} />
     <meta property="og:description" content={beschrijving} />
     <meta property="og:url" content={canonical} />
@@ -54,8 +62,8 @@ const ogBeeld = afbeelding ? new URL(afbeelding, Astro.site) : new URL('/og-hvk.
     )}
   </head>
   <body>
-    <a class="skiplink" href="#inhoud">Naar de inhoud</a>
-    <Header />
+    <a class="skiplink" href="#inhoud">{t.naarInhoud}</a>
+    <Header andereTaal={versies.find((v) => v.taal !== taal)!.href.pathname} />
     <main id="inhoud">
       <slot />
     </main>

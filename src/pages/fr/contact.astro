@@ -1,0 +1,49 @@
+---
+// Franse vertaling van src/pages/contact.astro. Wijzig je de ene, pas dan ook de andere aan.
+import Base from '../../layouts/Base.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import Formulier from '../../components/Formulier.astro';
+import { site } from '../../data/site';
+---
+
+<Base titel="Contact" beschrijving="Contactez Aide à l'Église Martyre.">
+  <PaginaKop titel="Contact" intro="Une question, une idée ou une histoire à partager ? Nous serons heureux de vous lire." />
+
+  <section class="sectie">
+    <div class="wrap twee">
+      <div>
+        <h2>Coordonnées</h2>
+        <address>
+          <strong>{site.fr.naam}</strong><br />
+          {site.naam} {site.rechtsvorm}<br />
+          {site.adres.straat}<br />
+          {site.adres.postcode} {site.adres.gemeente}<br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <p><a href={site.facebook} rel="noopener">AEM sur Facebook</a></p>
+        <p class="links">
+          Vous souhaitez demander une présentation ? Utilisez le formulaire de la page <a href="/fr/agir/invitez-nous">Invitez-nous</a>.<br />
+          Recevoir le magazine ? <a href="/fr/magazine#abonnement">Inscrivez-vous ici</a>.
+        </p>
+      </div>
+      <div>
+        <h2>Envoyer un message</h2>
+        <Formulier naam="contact" knop="Envoyer le message">
+          <div class="rij">
+            <div class="veld"><label for="c-naam">Nom</label><input id="c-naam" name="naam" type="text" required autocomplete="name" /></div>
+            <div class="veld"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" required autocomplete="email" /></div>
+          </div>
+          <div class="veld"><label for="c-onderwerp">Objet</label><input id="c-onderwerp" name="onderwerp" type="text" /></div>
+          <div class="veld"><label for="c-bericht">Message</label><textarea id="c-bericht" name="bericht" required></textarea></div>
+        </Formulier>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .twee { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  address { font-style: normal; font-size: 1.1rem; margin-bottom: 1.25rem; }
+  .links { color: var(--steen); font-size: 0.98rem; margin-top: 2rem; }
+  @media (max-width: 56rem) { .twee { grid-template-columns: 1fr; } }
+</style>

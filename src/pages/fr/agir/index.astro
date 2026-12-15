@@ -1,0 +1,64 @@
+---
+// Franse vertaling van src/pages/doe-mee/index.astro. Wijzig je de ene, pas dan ook de andere aan.
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PaginaKop from '../../../components/PaginaKop.astro';
+import OproepSteun from '../../../components/OproepSteun.astro';
+import doop from '../../../assets/foto/doop-rivier.jpg';
+import kaart from '../../../assets/foto/gevangen-christenen.webp';
+import bijbel from '../../../assets/foto/pakistan-meisje-kinderbijbel.jpg';
+import boek from '../../../assets/foto/boek-jas-met-kogelgaten.jpg';
+import uitnodiging from '../../../assets/foto/presentatie-groot-scherm.webp';
+import vrijwilliger from '../../../assets/foto/kinderen-ballonnen.jpg';
+
+const acties = [
+  { titel: 'Priez avec nous', href: '/fr/agir/priez-avec-nous', tekst: "Dix sujets de prière, nés d'années de contact avec des chrétiens persécutés.", foto: doop, alt: 'Un baptême dans une rivière' },
+  { titel: 'Écrivez une carte', href: '/fr/agir/ecrivez-une-carte', tekst: "Une carte montre à un prisonnier et à sa famille qu'ils ne sont pas oubliés.", foto: kaart, alt: 'Des chrétiens derrière des barreaux' },
+  { titel: 'Une Bible pour chacun', href: '/fr/agir/une-bible-pour-chacun', tekst: 'Aidez à apporter des Bibles là où elles sont interdites ou inabordables.', foto: bijbel, alt: 'Une fille avec une Bible pour enfants' },
+  { titel: 'Livre gratuit', href: '/fr/agir/livre-gratuit', tekst: 'Laissez-vous inspirer par les récits de chrétiens restés fidèles.', foto: boek, alt: 'Le livre Een jas met kogelgaten' },
+  { titel: 'Invitez-nous', href: '/fr/agir/invitez-nous', tekst: 'Une présentation ou une intervention dans votre Église, votre groupe de jeunes ou votre école.', foto: uitnodiging, alt: "Une présentation d'AEM devant un large public" },
+  { titel: 'Devenez bénévole', href: '/fr/qui-sommes-nous/devenir-benevole', tekst: 'Comme traducteur, ambassadeur dans votre Église ou sur les réseaux sociaux.', foto: vrijwilliger, alt: 'Des enfants avec des ballons pendant une activité' },
+];
+---
+
+<Base titel="Agir" beschrijving="Priez avec nous, écrivez une carte, demandez un livre gratuit ou invitez AEM dans votre Église.">
+  <PaginaKop
+    titel="Agir"
+    intro="Pour les chrétiens persécutés, savoir que des frères et sœurs ailleurs pensent à eux compte énormément. Voici comment vous pouvez vous tenir à leurs côtés."
+  />
+
+  <section class="sectie">
+    <div class="wrap">
+      <ul class="acties">
+        {acties.map((a) => (
+          <li>
+            <a href={a.href}>
+              <Image src={a.foto} alt="" widths={[400, 700]} sizes="(max-width: 40rem) 100vw, 33vw" />
+              <h2>{a.titel}</h2>
+            </a>
+            <p>{a.tekst}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <OproepSteun />
+</Base>
+
+<style>
+  .acties { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 3rem 2.5rem; }
+  .acties a { text-decoration: none; color: var(--inkt); display: block; }
+  .acties img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 3px; margin-bottom: 1.1rem; transition: filter 0.2s; }
+  .acties h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+    text-decoration: underline;
+    text-decoration-color: var(--doorn);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+  }
+  .acties a:hover h2 { color: var(--blauw); }
+  .acties a:hover img { filter: brightness(0.92); }
+  .acties p { color: var(--steen); }
+</style>

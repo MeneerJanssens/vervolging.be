@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 
 // Elk item is een Markdown-bestand in src/content/<collectie>/.
 // Nieuw project, evenement of nummer van De Stem? Kopieer een bestaand bestand en pas het aan.
+// De Franse vertaling staat in hetzelfde bestand onder `fr:` (zie src/i18n/inhoud.ts).
 
 const projecten = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projecten' }),
@@ -21,6 +22,7 @@ const projecten = defineCollection({
       // Link naar het verhaal in De Stem, bv. "/lezen/2025-09-de-stem#pagina-6"
       leesMeer: z.string().optional(),
       volgorde: z.number().default(100),
+      fr: z.object({ land: z.string(), titel: z.string(), samenvatting: z.string(), fotoAlt: z.string() }).partial().optional(),
     }),
 });
 
@@ -39,6 +41,10 @@ const evenementen = defineCollection({
       linkTekst: z.string().optional(),
       video: z.string().optional(),
       concept: z.boolean().default(false),
+      fr: z
+        .object({ titel: z.string(), plaats: z.string(), samenvatting: z.string(), fotoAlt: z.string(), linkTekst: z.string() })
+        .partial()
+        .optional(),
     }),
 });
 
@@ -53,6 +59,8 @@ const tijdschriften = defineCollection({
       cover: image(),
       // De pdf in public/pdf/, bv. "/pdf/2026-05-de-stem.pdf". Wordt getoond in de eigen lezer op /lezen/<bestandsnaam>.
       pdf: z.string().regex(/^\/pdf\/.+\.pdf$/, 'Gebruik de vorm /pdf/<naam>.pdf'),
+      // Het tijdschrift zelf is Nederlandstalig; dit is alleen de vertaalde titel en editie voor de Franse site.
+      fr: z.object({ titel: z.string(), editie: z.string() }).partial().optional(),
     }),
 });
 
@@ -66,6 +74,7 @@ const videos = defineCollection({
       samenvatting: z.string(),
       volgorde: z.number().default(100),
       uitgelicht: z.boolean().default(false),
+      fr: z.object({ titel: z.string(), samenvatting: z.string() }).partial().optional(),
     }),
 });
 
@@ -79,6 +88,8 @@ const boeken = defineCollection({
       kort: z.string(),
       beschikbaar: z.boolean().default(true),
       volgorde: z.number().default(100),
+      // fr.tekst = vertaling van de tekst onder de frontmatter (lege regel = nieuwe alinea)
+      fr: z.object({ titel: z.string(), kort: z.string(), tekst: z.string() }).partial().optional(),
     }),
 });
 

@@ -1,0 +1,331 @@
+---
+// Franse vertaling van src/pages/index.astro. Wijzig je de ene, pas dan ook de andere aan.
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Citaat from '../../components/Citaat.astro';
+import OproepSteun from '../../components/OproepSteun.astro';
+import heldFoto from '../../assets/foto/vrouw-achter-tralies.jpg';
+import gemeente from '../../assets/foto/gemeente-afrika.jpg';
+import lezen from '../../assets/foto/kinderen-lezen-bij-hut.jpg';
+import boek from '../../assets/foto/boek-jas-met-kogelgaten.jpg';
+import { eindIso, periode, vandaagIso } from '../../lib/datum';
+import { editieFr, leesLink } from '../../lib/lezen';
+import { lokaal } from '../../i18n';
+import { vertaal } from '../../i18n/inhoud';
+
+const projecten = (await getCollection('projecten', (p) => p.data.status === 'lopend')).sort((a, b) => a.data.volgorde - b.data.volgorde);
+const stem = (await getCollection('tijdschriften', (t) => t.data.reeks === 'de-stem')).sort((a, b) => +b.data.datum - +a.data.datum)[0];
+
+const vandaag = vandaagIso();
+const komend = (await getCollection('evenementen', (e) => !e.data.concept && eindIso(e) >= vandaag)).sort((a, b) => +a.data.datum - +b.data.datum);
+---
+
+<Base titel="Accueil">
+  <!-- Opening -->
+  <section class="held">
+    <div class="wrap held-raster">
+      <div class="held-tekst">
+        <h1>La voix des chrétiens persécutés</h1>
+        <p class="inleiding">
+          Partout dans le monde, des chrétiens sont exclus, emprisonnés ou tués parce qu'ils suivent Jésus.
+          Aide à l'Église Martyre se tient à leurs côtés par une aide concrète et la prière, et fait connaître leur histoire en Belgique.
+        </p>
+        <div class="knoppen">
+          <a href="/fr/agir/priez-avec-nous" class="knop knop-doorn">Priez avec nous</a>
+          <a href="/fr/notre-action" class="knop knop-lijn">Découvrir notre action</a>
+        </div>
+      </div>
+      <div class="held-foto">
+        <Image src={heldFoto} alt="Une femme regarde à travers les barreaux d'une cellule de prison" widths={[480, 760, 1100]} sizes="(max-width: 56rem) 100vw, 42vw" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  {komend.map((e, i) => {
+    const d = vertaal(e, 'fr');
+    return (
+      <aside class="aankondiging" aria-label="Prochain événement" data-einde={eindIso(e)} hidden={i > 0}>
+        <div class="wrap aankondiging-binnen">
+          <p class="aankondiging-datum">{periode(d.datum, d.einddatum, 'fr')}</p>
+          <p class="aankondiging-tekst"><strong>{d.titel}.</strong> {d.samenvatting}</p>
+          {d.link && <a href={lokaal(d.link, 'fr')} class="knop knop-blauw">{d.linkTekst ?? 'Plus d’infos'}</a>}
+        </div>
+      </aside>
+    );
+  })}
+
+  <!-- Missie -->
+  <section class="sectie">
+    <div class="wrap missie">
+      <Citaat wie="Hakim" waar="pasteur, à propos de sa veste criblée de balles">Ce sont mes médailles.</Citaat>
+      <div class="missie-tekst">
+        <h2 class="sr-only">Notre mission</h2>
+        <p>
+          Hakim porte toujours sa veste. Les trous des balles lui rappellent le prix qu'il a payé pour sa foi, et le Dieu qui l'a gardé.
+          Des histoires comme la sienne sont la raison d'être d'AEM.
+        </p>
+        <p>
+          Par notre foi en Jésus-Christ, nous soutenons des chrétiens discriminés, emprisonnés ou maltraités à cause de leur foi.
+          Et nous appelons les chrétiens de Belgique à se sentir unis à eux : en priant, en donnant et en racontant leur histoire.
+        </p>
+        <a href="/fr/qui-sommes-nous" class="link-sterk">Qui nous sommes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wat we doen -->
+  <section class="sectie sectie-papier">
+    <div class="wrap doen">
+      <div class="doen-foto">
+        <Image src={gemeente} alt="Une Église chrétienne en Afrique pose devant son bâtiment en briques" widths={[600, 900, 1300]} sizes="(max-width: 56rem) 100vw, 50vw" />
+      </div>
+      <div>
+        <h2>Ce que nous faisons</h2>
+        <dl class="doelen">
+          <div>
+            <dt>Aider</dt>
+            <dd>Soins médicaux, aide d'urgence et soutien aux familles dont le père ou la mère est en prison. Toujours avec des partenaires locaux qui connaissent la situation.</dd>
+          </div>
+          <div>
+            <dt>Encourager</dt>
+            <dd>Des Bibles, la formation de pasteurs et des cartes venues de Belgique montrent aux chrétiens persécutés qu'ils ne sont pas oubliés.</dd>
+          </div>
+          <div>
+            <dt>Témoigner</dt>
+            <dd>Nous aidons les chrétiens persécutés à continuer d'annoncer l'Évangile, même à ceux qui les persécutent.</dd>
+          </div>
+          <div>
+            <dt>Informer</dt>
+            <dd>Par notre magazine, des vidéos et des présentations dans les Églises, nous faisons connaître en Belgique ce qui se passe dans le monde.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projecten -->
+  <section class="sectie">
+    <div class="wrap">
+      <div class="kop-met-link">
+        <h2>Là où nous aidons aujourd'hui</h2>
+        <a href="/fr/notre-action" class="link-sterk">Tous les projets</a>
+      </div>
+      <ul class="landen">
+        {projecten.map((p) => {
+          const d = vertaal(p, 'fr');
+          return (
+            <li>
+              <span class="land">{d.land}</span>
+              <span class="focus">{d.titel}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Doe mee -->
+  <section class="sectie sectie-nacht">
+    <div class="wrap doemee">
+      <div>
+        <h2>Ce que vous pouvez faire</h2>
+        <p class="inleiding">Prier, écrire une carte, raconter leur histoire dans votre Église : il y a bien des façons de vous tenir aux côtés des chrétiens persécutés.</p>
+        <ul class="acties">
+          <li>
+            <a href="/fr/agir/priez-avec-nous"><h3>Priez avec nous</h3></a>
+            <p>Dix sujets de prière que les chrétiens persécutés eux-mêmes jugent importants.</p>
+          </li>
+          <li>
+            <a href="/fr/agir/ecrivez-une-carte"><h3>Écrivez une carte</h3></a>
+            <p>Une carte à un prisonnier témoigne de l'amour, et montre aux autorités que nous restons attentifs.</p>
+          </li>
+          <li>
+            <a href="/fr/agir/invitez-nous"><h3>Invitez-nous</h3></a>
+            <p>Nous venons volontiers témoigner dans votre Église, votre groupe de jeunes ou votre école.</p>
+          </li>
+          <li>
+            <a href="/fr/qui-sommes-nous/devenir-benevole"><h3>Devenez bénévole</h3></a>
+            <p>Comme traducteur, ambassadeur dans votre Église ou sur les réseaux sociaux.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="doemee-foto">
+        <Image src={lezen} alt="Des enfants lisent ensemble un livret devant une hutte en tissu, dans un paysage désertique" widths={[500, 800, 1100]} sizes="(max-width: 56rem) 100vw, 40vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- De Stem + boek -->
+  <section class="sectie">
+    <div class="wrap lezen">
+      {stem && (
+        <article class="lees-blok">
+          <a href={leesLink(stem, undefined, 'fr')} class="cover" rel="noopener">
+            <Image src={stem.data.cover} alt={`Couverture de De Stem, ${editieFr(stem.data.datum)}`} width={360} />
+          </a>
+          <div>
+            <h2>Notre magazine</h2>
+            <p>Tous les deux mois, des récits et des sujets de prière venus de l'Église persécutée. Gratuit, par e-mail. Le magazine <em>De Stem</em> paraît en néerlandais.</p>
+            <p class="editie">Dernier numéro ({editieFr(stem.data.datum)}) : <em>{vertaal(stem, 'fr').titel}</em></p>
+            <div class="knoppen">
+              <a href={leesLink(stem, undefined, 'fr')} class="knop knop-blauw" rel="noopener">Lire en ligne</a>
+              <a href="/fr/magazine#abonnement" class="knop knop-lijn">Recevoir le magazine</a>
+            </div>
+          </div>
+        </article>
+      )}
+      <article class="lees-blok">
+        <a href="/fr/agir/livre-gratuit" class="cover cover-boek">
+          <Image src={boek} alt="Le livre Een jas met kogelgaten" width={360} />
+        </a>
+        <div>
+          <h2>Livre gratuit</h2>
+          <p><em>Een jas met kogelgaten</em> (Une veste criblée de balles) rassemble 40 récits de chrétiens persécutés, chacun avec un texte biblique et une méditation. Un sponsor paie le livre et l'envoi. Le livre est en néerlandais.</p>
+          <div class="knoppen">
+            <a href="/fr/agir/livre-gratuit" class="knop knop-blauw">Demander le livre</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <OproepSteun />
+</Base>
+
+<script>
+  // Toon het eerste evenement dat nog niet voorbij is (de site wordt niet elke dag gebouwd).
+  const vandaag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Brussels' });
+  let getoond = false;
+  document.querySelectorAll<HTMLElement>('.aankondiging[data-einde]').forEach((el) => {
+    el.hidden = getoond || (el.dataset.einde ?? '') < vandaag;
+    if (!el.hidden) getoond = true;
+  });
+</script>
+
+<style>
+  /* Opening */
+  .held { background: var(--nacht); color: #dfe7f1; overflow: hidden; }
+  .held-raster {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: end;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .held-tekst { padding-block: clamp(3.5rem, 9vw, 7rem); }
+  .held h1 {
+    color: var(--wit);
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    max-width: 11ch;
+  }
+  .held .inleiding { color: #c3d1e2; margin-top: 1.5rem; }
+  .held .knop-lijn { color: var(--wit); }
+  .held .knop-lijn:hover { background: var(--wit); color: var(--nacht); border-color: var(--wit); }
+  .held-foto { align-self: stretch; position: relative; min-height: 22rem; }
+  .held-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  /* Aankondiging */
+  .aankondiging { background: var(--doorn); color: var(--wit); }
+  .aankondiging-binnen {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    padding-block: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .aankondiging-datum {
+    font-family: var(--kop);
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .aankondiging-tekst { margin: 0; flex: 1 1 24rem; font-size: 1rem; }
+  .aankondiging .knop-blauw { background: var(--wit); color: var(--doorn); }
+  .aankondiging .knop-blauw:hover { background: var(--nacht); color: var(--wit); }
+
+  /* Missie */
+  .missie {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .missie :global(.citaat blockquote) { font-size: clamp(2.6rem, 6vw, 5rem); }
+  .missie-tekst { font-size: 1.12rem; max-width: 34em; }
+  .missie-tekst .link-sterk { display: inline-block; margin-top: 1rem; }
+
+  /* Wat we doen */
+  .doen {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .doen-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+  .doelen { margin: 0; display: grid; gap: 1.75rem; }
+  .doelen div { border-top: 2px solid var(--doorn); padding-top: 1rem; }
+  .doelen dt { font-family: var(--kop); font-weight: 800; font-size: 1.3rem; margin-bottom: 0.35rem; }
+  .doelen dd { margin: 0; color: var(--steen); max-width: 34em; }
+
+  /* Landen */
+  .kop-met-link { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .kop-met-link h2 { margin: 0; }
+  .landen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); column-gap: 3rem; }
+  .landen li { border-top: 1px solid var(--lijn); padding-block: 1.25rem; }
+  .land {
+    display: block;
+    font-family: var(--kop);
+    font-weight: 800;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.03em;
+    color: var(--blauw);
+    line-height: 1.1;
+  }
+  .focus { color: var(--steen); }
+
+  /* Doe mee */
+  .doemee { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .acties { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
+  .acties a { text-decoration: none; }
+  .acties h3 {
+    color: var(--wit);
+    margin-bottom: 0.4rem;
+    text-decoration: underline;
+    text-decoration-color: var(--doorn);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+  }
+  .acties a:hover h3 { color: #9cc7ef; }
+  .acties p { color: #b9c8db; font-size: 1rem; }
+  .doemee-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+
+  /* Lezen */
+  .lezen { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 5rem); }
+  .lees-blok { display: grid; grid-template-columns: 10rem 1fr; gap: 1.75rem; align-items: start; }
+  .cover img { width: 100%; height: auto; box-shadow: 0 20px 35px -18px rgb(10 35 66 / 0.55); border-radius: 2px; }
+  .cover-boek img { box-shadow: none; }
+  .lees-blok h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  .editie { color: var(--steen); font-size: 0.98rem; }
+  .lees-blok .knoppen { margin-top: 1.25rem; }
+
+  @media (max-width: 60rem) {
+    .held-raster, .missie, .doen, .doemee, .lezen { grid-template-columns: 1fr; }
+    .held-tekst { padding-bottom: 0; }
+    .held-foto { min-height: 0; aspect-ratio: 4 / 3; margin-inline: calc(-1 * var(--rand)); }
+    .doemee-foto { display: none; }
+  }
+  @media (max-width: 36rem) {
+    .acties { grid-template-columns: 1fr; }
+    .lees-blok { grid-template-columns: 7rem 1fr; gap: 1.25rem; }
+  }
+</style>
