@@ -1,8 +1,11 @@
 ---
 // Franse vertaling van src/pages/noord-korea.astro. Wijzig je de ene, pas dan ook de andere aan.
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Formulier from '../../components/Formulier.astro';
 import { site } from '../../data/site';
+import ballon from '../../assets/foto/noord-korea-ballon.jpg';
+import microfoon from '../../assets/foto/noord-korea-microfoon.jpg';
 ---
 
 <Base titel="Lumière dans les ténèbres de la Corée du Nord" beschrijving="Les 2 et 3 octobre 2027, Eric Foley et un chrétien de Corée du Nord parlent dans des Églises de toute la Belgique de la foi dans le pays le plus fermé au monde.">
@@ -24,9 +27,17 @@ import { site } from '../../data/site';
         <h2>Être chrétien en Corée du Nord</h2>
         <p>Peur, oppression et injustice. En Corée du Nord, être chrétien ne va pas de soi. Celui qui est surpris avec une Bible risque le camp de travail, et souvent toute sa famille est punie avec lui.</p>
         <p>Pourtant, la lumière de l'Évangile continue de briller, même dans le lieu le plus sombre. Les 2 et 3 octobre 2027, nous organisons des rencontres en plusieurs lieux de Belgique. Nous écouterons des récits bouleversants et découvrirons comment Dieu est à l'œuvre, là aussi.</p>
+        <figure class="foto">
+          <Image src={ballon} alt="Deux personnes lâchent entre les arbres un grand ballon auquel est accroché un colis" widths={[400, 582]} sizes="(max-width: 56rem) 100vw, 45vw" />
+          <figcaption>Des colis sont envoyés en Corée du Nord par-delà la frontière à l'aide de ballons.</figcaption>
+        </figure>
       </div>
       <div>
         <h2>Les orateurs</h2>
+        <figure class="foto">
+          <Image src={microfoon} alt="Eric Foley et sa femme en manteaux coréens, chacun un micro à la main" widths={[400, 700, 960]} sizes="(max-width: 56rem) 100vw, 45vw" />
+          <figcaption>Eric Foley et sa femme.</figcaption>
+        </figure>
         <dl class="sprekers">
           <div>
             <dt>Eric Foley</dt>
@@ -115,6 +126,9 @@ import { site } from '../../data/site';
   .korea .knop-lijn:hover { background: var(--wit); color: var(--nacht); border-color: var(--wit); }
   .twee { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
   .twee .prose h2 { margin-top: 0; }
+  .foto { margin: 1.75rem 0 0; }
+  .foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .foto figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--steen); }
   .sprekers { margin: 1.5rem 0; display: grid; gap: 1.5rem; }
   .sprekers div { border-top: 2px solid var(--doorn); padding-top: 0.9rem; }
   .sprekers dt { font-family: var(--kop); font-weight: 800; font-size: 1.2rem; margin-bottom: 0.3rem; }
