@@ -33,11 +33,14 @@ const videoVoor = (id?: string) => {
           {komend.map((e) => (
             <li class="event komend" data-einde={eindIso(e)}>
               <p class="datum">{periode(e.data.datum, e.data.einddatum, 'fr')}</p>
-              <div>
-                <h3>{e.data.titel}</h3>
-                {e.data.plaats && <p class="plaats">{e.data.plaats}</p>}
-                <p>{e.data.samenvatting}</p>
-                {e.data.link && <a href={lokaal(e.data.link, 'fr')} class="knop knop-doorn">{e.data.linkTekst ?? 'Plus d’infos'}</a>}
+              <div class:list={{ 'met-media': e.data.foto }}>
+                <div>
+                  <h3>{e.data.titel}</h3>
+                  {e.data.plaats && <p class="plaats">{e.data.plaats}</p>}
+                  <p>{e.data.samenvatting}</p>
+                  {e.data.link && <a href={lokaal(e.data.link, 'fr')} class="knop knop-doorn">{e.data.linkTekst ?? 'Plus d’infos'}</a>}
+                </div>
+                {e.data.foto && <Image src={e.data.foto} alt={e.data.fotoAlt ?? ''} widths={[400, 700]} sizes="(max-width: 56rem) 100vw, 30vw" />}
               </div>
             </li>
           ))}
