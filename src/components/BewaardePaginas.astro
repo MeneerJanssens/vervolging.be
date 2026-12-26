@@ -1,0 +1,54 @@
+---
+// Lijst op de offlinepagina met wat de bezoeker eerder opende (bewaard door de service worker, zie src/pwa/sw.js).
+interface Props { titel: string }
+const { titel } = Astro.props;
+---
+
+<div data-bewaard hidden>
+  <h2>{titel}</h2>
+  <ul></ul>
+</div>
+
+<script>
+  // Deze pagina verschijnt op het adres dat je wilde openen: zodra er internet is, laadt die pagina alsnog.
+  document.querySelector('[data-opnieuw]')?.addEventListener('click', () => location.reload());
+  // Af en toe nagaan of de site weer antwoordt: de browser meldt "online" niet altijd, of te vroeg.
+  // (HEAD gaat niet langs de service worker.)
+  const controleer = async () => {
+    if (document.hidden) return;
+    const bereikbaar = await fetch(location.href, { method: 'HEAD', cache: 'no-store', redirect: 'manual' }).then(() => true, () => false);
+    if (bereikbaar) location.reload();
+  };
+  if (!/^\/(offline|fr\/hors-ligne)$/.test(location.pathname)) {
+    addEventListener('online', controleer);
+    setInterval(controleer, 5000);
+  }
+
+  const blok = document.querySelector<HTMLElement>('[data-bewaard]');
+  const lijst = blok?.querySelector('ul');
+  const taal = document.documentElement.lang.slice(0, 2);
+  const isFrans = (pad: string) => /^\/fr(\/|$)/.test(pad);
+
+  if (blok && lijst && 'caches' in window) {
+    const cache = await caches.open('hvk-paginas');
+    for (const vraag of (await cache.keys()).reverse()) {
+      const pad = new URL(vraag.url).pathname;
+      if (isFrans(pad) !== (taal === 'fr')) continue;
+      const html = await (await cache.match(vraag))?.text();
+      const titel = new DOMParser().parseFromString(html ?? '', 'text/html').title.replace(/ \| (HVK|AEM)$/, '');
+      if (!titel) continue;
+      const link = document.createElement('a');
+      link.href = pad;
+      link.textContent = titel;
+      const item = document.createElement('li');
+      item.append(link);
+      lijst.append(item);
+      blok.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  h2 { margin-top: 3rem; font-size: 1.4rem; }
+  ul { padding-left: 1.2em; }
+</style>

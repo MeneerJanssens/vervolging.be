@@ -1,0 +1,15 @@
+---
+// Alles voor de installeerbare app in de <head>: manifest per taal, iconen en het script. Zie src/pwa/.
+import type { Taal } from '../i18n';
+import { ui } from '../i18n/ui';
+interface Props { taal: Taal }
+const { taal } = Astro.props;
+---
+
+<link rel="manifest" href={taal === 'fr' ? '/app-fr.webmanifest' : '/app-nl.webmanifest'} />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content={ui[taal].kort} />
+<meta name="theme-color" content="#0a2342" />
+<script>
+  import '../pwa/pwa';
+</script>

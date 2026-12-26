@@ -4,6 +4,7 @@ import '@fontsource-variable/literata';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PwaHoofd from '../components/PwaHoofd.astro';
 import { site } from '../data/site';
 import { nettePad } from '../lib/pad';
 import { taalLink, taalVan, tegenhanger, talen, volledigAdres } from '../i18n';
@@ -43,11 +44,10 @@ const versies = talen.map((l) => ({
     <meta name="description" content={beschrijving} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}
     {!noindex && versies.map((v) => <link rel="alternate" hreflang={`${v.taal}-BE`} href={v.href} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={versies[0].href} />}
-    <meta name="theme-color" content="#0a2342" />
+    <PwaHoofd taal={taal} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={taal === 'fr' ? 'fr_BE' : 'nl_BE'} />
     <meta property="og:locale:alternate" content={taal === 'fr' ? 'nl_BE' : 'fr_BE'} />

@@ -11,6 +11,7 @@ import { type Taal, tegenhanger, volledigAdres } from '../i18n';
 import { ui } from '../i18n/ui';
 import { vertaal } from '../i18n/inhoud';
 import { editieFr } from '../lib/lezen';
+import PwaHoofd from './PwaHoofd.astro';
 
 interface Props { t: CollectionEntry<'tijdschriften'>; taal: Taal }
 const { t: nummer, taal } = Astro.props;
@@ -60,8 +61,7 @@ const alineas = (tekst: string) =>
     <link rel="alternate" hreflang={fr ? 'fr-BE' : 'nl-BE'} href={canonical} />
     <link rel="alternate" hreflang={fr ? 'nl-BE' : 'fr-BE'} href={andere} />
     <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0a2342" />
+    <PwaHoofd taal={taal} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="preload" as="image" href={`${map}1-${kleinste}.webp`} fetchpriority="high" />
     <meta property="og:type" content="article" />

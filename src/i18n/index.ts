@@ -35,6 +35,7 @@ export const paginas: [nl: string, fr: string][] = [
   ['/privacy', '/fr/confidentialite'],
   ['/bedankt', '/fr/merci'],
   ['/404', '/fr/404'],
+  ['/offline', '/fr/hors-ligne'],
 ];
 
 // Pagina's met een variabel deel, bv. /lezen/2026-07-de-stem ↔ /fr/lire/2026-07-de-stem
