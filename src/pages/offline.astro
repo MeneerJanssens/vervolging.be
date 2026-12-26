@@ -1,0 +1,19 @@
+---
+// Verschijnt als iemand zonder internet een pagina opent die niet op het toestel bewaard is (zie src/pwa/sw.js).
+import Base from '../layouts/Base.astro';
+import BewaardePaginas from '../components/BewaardePaginas.astro';
+---
+
+<Base titel="Geen internet" noindex>
+  <section class="sectie">
+    <div class="wrap-smal">
+      <h1>Je hebt nu geen internet</h1>
+      <p class="inleiding">Deze pagina staat nog niet op je toestel. Zodra je weer verbinding hebt, kan je ze openen.</p>
+      <div class="knoppen">
+        <button type="button" class="knop knop-blauw" data-opnieuw>Probeer opnieuw</button>
+        <a href="/" class="knop knop-lijn">Naar de startpagina</a>
+      </div>
+      <BewaardePaginas titel="Dit kan je nu wel lezen" />
+    </div>
+  </section>
+</Base>

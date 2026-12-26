@@ -18,5 +18,6 @@ const { naam, knop, bedankt = t.bedanktHref } = Astro.props;
   </p>
   <slot />
   <p class="privacy-noot">{t.formPrivacy[0]}<a href={t.privacyHref}>{t.formPrivacy[1]}</a>{t.formPrivacy[2]}</p>
+  <p class="geen-internet" role="alert" data-geen-internet hidden>{t.geenInternet}</p>
   <div><button type="submit" class="knop knop-doorn">{knop}</button></div>
 </form>

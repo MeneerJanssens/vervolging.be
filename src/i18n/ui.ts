@@ -43,6 +43,8 @@ export const ui = {
     ],
     geef: 'Geef',
     opRekeningVan: 'Op rekening van',
+    appKnop: 'Installeer als app',
+    appIos: 'HVK als app? Tik in je browser op Deel en kies “Zet op beginscherm”.',
     privacy: 'Privacyverklaring',
     privacyHref: '/privacy',
     // oproep
@@ -54,6 +56,7 @@ export const ui = {
     // formulier
     nietInvullen: 'Niet invullen',
     formPrivacy: ['We gebruiken je gegevens alleen hiervoor en geven ze nooit door. Lees onze ', 'privacyverklaring', '.'],
+    geenInternet: 'Je hebt nu geen internet. Je bericht is niet verstuurd. Laat deze pagina open en probeer het opnieuw zodra je verbinding hebt.',
     bedanktHref: '/bedankt',
     // video
     videoAfspelen: 'Video afspelen',
@@ -96,6 +99,8 @@ export const ui = {
     ],
     geef: 'Donner',
     opRekeningVan: 'Au compte de',
+    appKnop: "Installer l'application",
+    appIos: "AEM comme application ? Touchez Partager dans votre navigateur, puis « Sur l'écran d'accueil ».",
     privacy: 'Politique de confidentialité',
     privacyHref: '/fr/confidentialite',
     oproepTitel: 'Aux côtés de ceux qui risquent tout',
@@ -105,6 +110,7 @@ export const ui = {
     bidMeeHref: '/fr/agir/priez-avec-nous',
     nietInvullen: 'Ne pas remplir',
     formPrivacy: ["Nous utilisons vos données uniquement à cette fin et ne les transmettons jamais. Lisez notre ", 'politique de confidentialité', '.'],
+    geenInternet: "Vous n'êtes pas connecté à internet. Votre message n'a pas été envoyé. Laissez cette page ouverte et réessayez dès que la connexion est rétablie.",
     bedanktHref: '/fr/merci',
     videoAfspelen: 'Lire la vidéo',
     videoNoot: 'La vidéo se charge depuis YouTube.',

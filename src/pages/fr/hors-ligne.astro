@@ -1,0 +1,19 @@
+---
+// Franse vertaling van src/pages/offline.astro. Wijzig je de ene, pas dan ook de andere aan.
+import Base from '../../layouts/Base.astro';
+import BewaardePaginas from '../../components/BewaardePaginas.astro';
+---
+
+<Base titel="Pas de connexion" noindex>
+  <section class="sectie">
+    <div class="wrap-smal">
+      <h1>Vous n'êtes pas connecté à internet</h1>
+      <p class="inleiding">Cette page n'est pas encore enregistrée sur votre appareil. Vous pourrez l'ouvrir dès que la connexion sera rétablie.</p>
+      <div class="knoppen">
+        <button type="button" class="knop knop-blauw" data-opnieuw>Réessayer</button>
+        <a href="/fr" class="knop knop-lijn">Retour à l'accueil</a>
+      </div>
+      <BewaardePaginas titel="Ce que vous pouvez lire maintenant" />
+    </div>
+  </section>
+</Base>

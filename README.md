@@ -56,6 +56,22 @@ De site is tweetalig: Nederlands op `vervolging.be`, Frans op `persecution.be/fr
 **Afspraak:** elke nieuwe of gewijzigde tekst krijgt meteen ook een Franse vertaling, in dezelfde wijziging. Ontbreekt er een, dan toont de Franse site de Nederlandse tekst.
 `npm run vertalingen` (draait ook bij elke build) meldt pagina's of content zonder Franse versie, en Franse pagina's die ouder zijn dan hun Nederlandse.
 
+## Installeerbare app (PWA)
+Bezoekers kunnen de site als app op hun gsm, tablet of computer zetten. Bezochte pagina's en geopende nummers van De Stem blijven leesbaar zonder internet.
+
+| Wat | Waar |
+|---|---|
+| Naam, snelkoppelingen en iconen van de app (per taal) | `src/pages/app-[taal].webmanifest.ts` |
+| Wat er op het toestel bewaard wordt | `src/pwa/sw.js` (de build maakt er `dist/sw.js` van) |
+| Installatieknop en melding bij formulieren zonder internet | `src/pwa/pwa.ts` |
+| Pagina zonder internet | `src/pages/offline.astro` en `src/pages/fr/hors-ligne.astro` |
+| Iconen en schermafbeeldingen | `public/app/` |
+
+- vervolging.be en persecution.be zijn twee aparte apps (HVK en AEM), elk in hun eigen taal.
+- Nieuwe inhoud verschijnt meteen: met internet wordt altijd de nieuwste pagina geladen.
+- Een service worker werkt niet met `npm run dev`; test met `npm run build` en `npm run preview`.
+- De schermafbeeldingen (780×1688 en 1280×800) tonen de startpagina in het installatievenster. Vervang ze als die er heel anders uitziet.
+
 ## Domeinen
 - **vervolging.be** is het hoofddomein. `site` in `astro.config.mjs`, de sitemap en `public/robots.txt` gebruiken het al.
 - **persecution.be** (domeinalias) toont de Franse pagina's, op `https://persecution.be/fr/...`. Bezoekers blijven er terwijl ze doorklikken.

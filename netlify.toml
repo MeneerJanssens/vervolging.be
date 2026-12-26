@@ -97,6 +97,11 @@
   status = 301
   force = true
 [[redirects]]
+  from = "https://persecution.be/offline"
+  to = "https://vervolging.be/offline"
+  status = 301
+  force = true
+[[redirects]]
   from = "https://persecution.be/over-ons/*"
   to = "https://vervolging.be/over-ons/:splat"
   status = 301
@@ -193,6 +198,16 @@
   for = "/paginas/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Installeerbare app (zie src/pwa/): altijd de nieuwste service worker en manifest
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/*.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
 
 # Afbeeldingen van de pdf-pagina's bewaren tussen builds (zie scripts/pdf-paginas.mjs).
 [[plugins]]

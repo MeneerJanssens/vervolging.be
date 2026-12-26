@@ -52,6 +52,10 @@ const t = ui[taal];
   </div>
 
   <div class="wrap voet-onder">
+    <div class="app" data-app hidden>
+      <button type="button" data-app-knop hidden>{t.appKnop}</button>
+      <p data-app-ios hidden>{t.appIos}</p>
+    </div>
     <p>© {jaar} {t.wettelijkeNaam}</p>
     <p><a href={t.privacyHref}>{t.privacy}</a></p>
   </div>
@@ -101,6 +105,17 @@ const t = ui[taal];
     font-size: 0.88rem;
     color: #8fa2ba;
   }
+  .app { flex-basis: 100%; }
+  .app button {
+    font: 600 0.92rem/1 var(--kop);
+    color: var(--wit);
+    background: none;
+    border: 1.5px solid #8fa2ba;
+    border-radius: 999px;
+    padding: 0.85em 1.3em;
+    cursor: pointer;
+  }
+  .app button:hover { background: var(--nacht-licht); border-color: var(--wit); }
   @media (max-width: 60rem) {
     .voet-raster { grid-template-columns: 1fr 1fr; }
     .voet-merk { grid-column: 1 / -1; }
