@@ -87,7 +87,7 @@ const alineas = (tekst: string) =>
       <header class="balk">
         <a href={terug} class="terug" aria-label={L.terug}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          <span class="terug-tekst">{naam}</span>
+          <span class="terug-tekst">{fr ? 'La Voix' : 'De Stem'}</span>
         </a>
         <h1 class="titel"><span class="editie">{kop}</span><span class="sub">{tekst.titel}</span></h1>
         <div class="acties">

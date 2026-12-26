@@ -2,12 +2,17 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Formulier from '../components/Formulier.astro';
+import EvenementGegevens from '../components/EvenementGegevens.astro';
 import { site } from '../data/site';
 import ballon from '../assets/foto/noord-korea-ballon.jpg';
 import microfoon from '../assets/foto/noord-korea-microfoon.jpg';
+
+const titel = 'Licht in donker Noord-Korea';
+const beschrijving = 'Op 2 en 3 oktober 2027 vertellen Eric Foley en een christen uit Noord-Korea in kerken in heel België over geloof in het meest gesloten land ter wereld.';
 ---
 
-<Base titel="Licht in donker Noord-Korea" beschrijving="Op 2 en 3 oktober 2027 vertellen Eric Foley en een christen uit Noord-Korea in kerken in heel België over geloof in het meest gesloten land ter wereld.">
+<Base titel={titel} beschrijving={beschrijving}>
+  <EvenementGegevens slot="head" naam={titel} beschrijving={beschrijving} start="2027-10-02" einde="2027-10-03" plaats="Verschillende plaatsen in België" afbeelding={microfoon.src} />
   <section class="korea">
     <div class="wrap">
       <p class="datum"><time datetime="2027-10-02">2</time> en <time datetime="2027-10-03">3 oktober 2027</time>, verschillende plaatsen in België</p>

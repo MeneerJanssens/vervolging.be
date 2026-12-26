@@ -14,7 +14,7 @@ export const site = {
   // TODO: ondernemingsnummer aanvullen (verplicht op de website van een vzw)
   ondernemingsnummer: '',
   iban: 'BE28 4162 0287 8120',
-  bic: 'KREDBBEB',
+  bic: 'KREDBEBB',
   // Mededeling bij een gift (ook in de betaal-QR-code op Steun ons)
   mededeling: 'Gift HVK',
   kofi: 'https://ko-fi.com/hulpaandeverdruktekerk',
