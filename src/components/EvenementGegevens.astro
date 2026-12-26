@@ -1,0 +1,37 @@
+---
+// Gestructureerde gegevens (schema.org) zodat zoekmachines een evenement herkennen. Gebruik: <EvenementGegevens slot="head" ... />
+import { site } from '../data/site';
+import { taalVan, volledigAdres } from '../i18n';
+import { nettePad } from '../lib/pad';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  naam: string;
+  beschrijving: string;
+  /** "JJJJ-MM-DD" */
+  start: string;
+  einde: string;
+  plaats: string;
+  /** Pad van de afbeelding, bv. foto.src */
+  afbeelding: string;
+}
+const { naam, beschrijving, start, einde, plaats, afbeelding } = Astro.props;
+const pad = nettePad(Astro.url.pathname);
+const adres = volledigAdres(pad);
+const gegevens = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: naam,
+  description: beschrijving,
+  startDate: start,
+  endDate: einde,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: plaats, address: { '@type': 'PostalAddress', addressCountry: 'BE' } },
+  image: new URL(afbeelding, adres).href,
+  url: adres.href,
+  organizer: { '@type': 'Organization', name: ui[taalVan(pad)].naam, url: site.domein },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(gegevens).replace(/</g, '\\u003c')} />

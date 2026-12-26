@@ -3,12 +3,17 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Formulier from '../../components/Formulier.astro';
+import EvenementGegevens from '../../components/EvenementGegevens.astro';
 import { site } from '../../data/site';
 import ballon from '../../assets/foto/noord-korea-ballon.jpg';
 import microfoon from '../../assets/foto/noord-korea-microfoon.jpg';
+
+const titel = 'Lumière dans les ténèbres de la Corée du Nord';
+const beschrijving = 'Les 2 et 3 octobre 2027, Eric Foley et un chrétien de Corée du Nord parlent dans des Églises de toute la Belgique de la foi dans le pays le plus fermé au monde.';
 ---
 
-<Base titel="Lumière dans les ténèbres de la Corée du Nord" beschrijving="Les 2 et 3 octobre 2027, Eric Foley et un chrétien de Corée du Nord parlent dans des Églises de toute la Belgique de la foi dans le pays le plus fermé au monde.">
+<Base titel={titel} beschrijving={beschrijving}>
+  <EvenementGegevens slot="head" naam={titel} beschrijving={beschrijving} start="2027-10-02" einde="2027-10-03" plaats="Plusieurs lieux en Belgique" afbeelding={microfoon.src} />
   <section class="korea">
     <div class="wrap">
       <p class="datum"><time datetime="2027-10-02">2</time> et <time datetime="2027-10-03">3 octobre 2027</time>, plusieurs lieux en Belgique</p>

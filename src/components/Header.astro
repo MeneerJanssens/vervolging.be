@@ -41,11 +41,11 @@ const actief = (href: string) => (pad === href ? 'page' : href !== start && pad.
     </nav>
 
     <div class="kop-acties">
-      <a href={andereTaal} class="taal" hreflang={t.andereTaal.lang} lang={t.andereTaal.lang} title={t.andereTaal.label} aria-label={t.andereTaal.label}>{t.andereTaal.kort}</a>
+      <a href={andereTaal} class="taal" hreflang={t.andereTaal.lang} lang={t.andereTaal.lang} title={t.andereTaal.label}>{t.andereTaal.kort}<span class="sr-only">, {t.andereTaal.label}</span></a>
       <a href={t.steunHref} class="knop knop-doorn knop-steun">{t.steunOns}</a>
     </div>
 
-    <a href={andereTaal} class="taal taal-klein" hreflang={t.andereTaal.lang} lang={t.andereTaal.lang} title={t.andereTaal.label} aria-label={t.andereTaal.label}>{t.andereTaal.kort}</a>
+    <a href={andereTaal} class="taal taal-klein" hreflang={t.andereTaal.lang} lang={t.andereTaal.lang} title={t.andereTaal.label}>{t.andereTaal.kort}<span class="sr-only">, {t.andereTaal.label}</span></a>
 
     <details class="nav-klein">
       <summary><span class="sr-only">{t.menuOpenen}</span><span aria-hidden="true" class="hamburger"></span></summary>
@@ -69,6 +69,16 @@ const actief = (href: string) => (pad === href ? 'page' : href !== start && pad.
     </details>
   </div>
 </header>
+
+<script>
+  // Het mobiele menu sluit ook met Escape; de focus gaat terug naar de menuknop.
+  const menu = document.querySelector<HTMLDetailsElement>('.nav-klein');
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
 
 <style>
   .kop {
@@ -229,5 +239,13 @@ const actief = (href: string) => (pad === href ? 'page' : href !== start && pad.
       text-decoration: none;
     }
     .nav-klein .knop { margin-top: 1.25rem; }
+  }
+  /* Heel smalle schermen: anders is de kop breder dan het scherm. */
+  @media (max-width: 24rem) {
+    .kop-binnen { gap: 0.5rem; }
+    .merk { gap: 0.5rem; }
+    .merk-logo { width: 2.75rem; }
+    .merk-tekst { font-size: 0.88rem; }
+    .taal-klein { padding-inline: 0.5rem; }
   }
 </style>
