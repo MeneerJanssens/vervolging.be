@@ -43,7 +43,7 @@ Kopieer een bestand in `src/content/projecten/`. Zet `status: afgerond` en het j
 De zeven formulieren worden bij de eerste deploy automatisch herkend. In Netlify: **Project configuration → Notifications → Emails and webhooks → Form submission notifications** om inzendingen naar info@hvk-aem.be te laten sturen. Het gratis plan dekt 100 inzendingen per maand.
 
 ## Franse versie
-De site is tweetalig: Nederlands op `/`, Frans op `/fr/`. Rechtsboven (op gsm naast het menu) staat een knop **FR / NL** die naar dezelfde pagina in de andere taal gaat.
+De site is tweetalig: Nederlands op `vervolging.be`, Frans op `persecution.be/fr/`. Rechtsboven (op gsm naast het menu) staat een knop **FR / NL** die naar dezelfde pagina in de andere taal gaat.
 
 | Wat | Waar |
 |---|---|
@@ -58,6 +58,8 @@ De site is tweetalig: Nederlands op `/`, Frans op `/fr/`. Rechtsboven (op gsm na
 
 ## Domeinen
 - **vervolging.be** is het hoofddomein. `site` in `astro.config.mjs`, de sitemap en `public/robots.txt` gebruiken het al.
-- **persecution.be** stuurt bezoekers (met een 301) naar `https://vervolging.be/fr/...` (regels bovenaan `netlify.toml`).
+- **persecution.be** (domeinalias) toont de Franse pagina's, op `https://persecution.be/fr/...`. Bezoekers blijven er terwijl ze doorklikken.
+- De regels bovenaan `netlify.toml` sturen elke taal naar haar eigen domein: `vervolging.be/fr/...` gaat naar persecution.be, een Nederlandse pagina op persecution.be gaat naar vervolging.be. Zet een nieuwe Nederlandse pagina daar ook bij.
+- De knop FR / NL wisselt van domein op de echte site. Lokaal en op een deploy preview blijft hij binnen dezelfde site.
 
 Wat je zelf moet doen bij de overstap staat in de pull request "Franse versie en domeinen".

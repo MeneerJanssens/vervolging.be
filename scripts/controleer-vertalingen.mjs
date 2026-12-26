@@ -3,6 +3,7 @@
 // Toont:
 //  - Nederlandse pagina's zonder Franse tegenhanger (in src/i18n/index.ts of als bestand);
 //  - Franse pagina's die ouder zijn dan hun Nederlandse versie (volgens git);
+//  - Nederlandse pagina's die in netlify.toml niet van persecution.be naar vervolging.be gestuurd worden;
 //  - content-bestanden zonder `fr:`-blok.
 // Het script laat de build nooit mislukken; het waarschuwt alleen.
 import { execFileSync } from 'node:child_process';
@@ -63,6 +64,15 @@ for (const nl of nlPaginas) {
   const tNl = laatsteCommit(nl);
   const tFr = laatsteCommit(fr);
   if (tNl && tFr && tNl > tFr) meldingen.push(`Pagina ${pad} is gewijzigd na de laatste Franse vertaling (${frPad}).`);
+}
+
+// Domeinregels in netlify.toml: persecution.be/<nl-pagina> -> vervolging.be/<nl-pagina>
+const toml = readFileSync(join(root, 'netlify.toml'), 'utf8');
+const domeinregels = [...toml.matchAll(/from = "https:\/\/persecution\.be(\/[^"]*)"\s+to = "https:\/\/vervolging\.be/g)].map((m) => m[1]);
+for (const pad of nlPaginas.map(padVan)) {
+  if (pad === '/' || pad === '/404') continue;
+  const gedekt = domeinregels.some((r) => r === pad || (r.endsWith('/*') && pad.startsWith(r.slice(0, -1))));
+  if (!gedekt) meldingen.push(`Pagina ${pad} staat nog niet bij de domeinregels in netlify.toml.`);
 }
 
 const contentDir = join(root, 'src/content');

@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import { nettePad } from '../lib/pad';
-import { taalVan, tegenhanger, talen } from '../i18n';
+import { taalLink, taalVan, tegenhanger, talen, volledigAdres } from '../i18n';
 import { ui } from '../i18n/ui';
 
 interface Props {
@@ -25,12 +25,12 @@ const t = ui[taal];
 const { titel, beschrijving = t.beschrijving, afbeelding, noindex = false } = Astro.props;
 const isStart = pad === '/' || pad === '/fr';
 const volleTitel = isStart ? `${t.naam} | ${t.tagline}` : `${titel} | ${t.kort}`;
-const canonical = new URL(pad, Astro.site);
-const ogBeeld = afbeelding ? new URL(afbeelding, Astro.site) : new URL(t.ogBeeld, Astro.site);
+const canonical = volledigAdres(pad);
+const ogBeeld = afbeelding ? new URL(afbeelding, canonical) : new URL(t.ogBeeld, canonical);
 // Dezelfde pagina in elke taal (voor zoekmachines)
 const versies = talen.map((l) => ({
   taal: l,
-  href: new URL(l === taal ? pad : (Astro.props.andereTaal ?? tegenhanger(pad, l)), Astro.site),
+  href: volledigAdres(l === taal ? pad : (Astro.props.andereTaal ?? tegenhanger(pad, l))),
 }));
 ---
 
@@ -63,7 +63,7 @@ const versies = talen.map((l) => ({
   </head>
   <body>
     <a class="skiplink" href="#inhoud">{t.naarInhoud}</a>
-    <Header andereTaal={versies.find((v) => v.taal !== taal)!.href.pathname} />
+    <Header andereTaal={taalLink(versies.find((v) => v.taal !== taal)!.href.pathname)} />
     <main id="inhoud">
       <slot />
     </main>

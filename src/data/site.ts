@@ -21,7 +21,7 @@ export const site = {
   facebook: 'https://www.facebook.com/HVKAEM/',
   // TODO: YouTube-kanaal-URL aanvullen
   youtube: '',
-  // Franse versie (onder /fr/, persecution.be stuurt daarheen door)
+  // Franse versie (op persecution.be/fr/...)
   fr: {
     naam: "Aide aux Églises Martyres",
     kort: 'AEM',
@@ -29,7 +29,8 @@ export const site = {
     tagline: 'La voix des chrétiens persécutés',
     // De rekening en de vzw blijven dezelfde; ook de mededeling (voor de boekhouding).
   },
-  // Het Franse domein (alleen voor documentatie en doorverwijzing in netlify.toml)
+  // Het domein per taal (doorverwijzingen: zie netlify.toml)
+  domein: 'https://vervolging.be',
   fransDomein: 'https://persecution.be',
   goatcounter: 'https://hvk.goatcounter.com/count',
 };

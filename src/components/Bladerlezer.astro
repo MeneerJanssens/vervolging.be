@@ -7,7 +7,7 @@ import '../styles/global.css';
 import type { CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { site } from '../data/site';
-import { type Taal, tegenhanger } from '../i18n';
+import { type Taal, tegenhanger, volledigAdres } from '../i18n';
 import { ui } from '../i18n/ui';
 import { vertaal } from '../i18n/inhoud';
 import { editieFr } from '../lib/lezen';
@@ -27,8 +27,8 @@ const terug = fr ? '/fr/la-voix' : '/de-stem';
 const pad = fr ? `/fr/lire/${nummer.id}` : `/lezen/${nummer.id}`;
 const volleTitel = `${kop} | ${ui[taal].kort}`;
 const beschrijving = `${L.lees} ${naam} online${fr && !frPdf ? ' ' + L.nlNoot : ''}: ${tekst.titel}`;
-const canonical = new URL(pad, Astro.site);
-const andere = new URL(tegenhanger(pad, fr ? 'nl' : 'fr'), Astro.site);
+const canonical = volledigAdres(pad);
+const andere = volledigAdres(tegenhanger(pad, fr ? 'nl' : 'fr'));
 const cover = (fr && nummer.data.fr?.cover) || nummer.data.cover;
 const og = await getImage({ src: cover, width: 1200 });
 const pdf = frPdf ?? nummer.data.pdf;
@@ -70,7 +70,7 @@ const alineas = (tekst: string) =>
     <meta property="og:title" content={volleTitel} />
     <meta property="og:description" content={beschrijving} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(og.src, Astro.site)} />
+    <meta property="og:image" content={new URL(og.src, canonical)} />
     {import.meta.env.PROD && (
       <script is:inline data-goatcounter={site.goatcounter} async src="//gc.zgo.at/count.js"></script>
     )}
