@@ -1,9 +1,12 @@
 ---
-// Franse vertaling van src/pages/bedankt.astro.
+// Franse vertaling van src/pages/bedankt.astro (daar staat ook uitleg bij het script).
 import Base from '../../layouts/Base.astro';
 ---
 
 <Base titel="Merci" noindex>
+  <script is:inline slot="head">
+    if (!location.pathname.startsWith('/fr/')) location.replace('/bedankt');
+  </script>
   <section class="sectie">
     <div class="wrap-smal">
       <h1>Merci, nous avons bien reçu votre message</h1>

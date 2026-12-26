@@ -1,8 +1,14 @@
 ---
+// Netlify onthoudt per formuliernaam maar één bedankpagina, en Franse en Nederlandse formulieren delen hun naam.
+// Na het verzenden kan Netlify dus de pagina in de verkeerde taal tonen (het adres klopt wel).
+// Het script hieronder laadt dan meteen de juiste. Hetzelfde staat in fr/merci.astro.
 import Base from '../layouts/Base.astro';
 ---
 
 <Base titel="Bedankt" noindex>
+  <script is:inline slot="head">
+    if (location.pathname.startsWith('/fr/')) location.replace('/fr/merci');
+  </script>
   <section class="sectie">
     <div class="wrap-smal">
       <h1>Bedankt, we hebben je bericht ontvangen</h1>
