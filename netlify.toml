@@ -5,38 +5,110 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Domeinen. vervolging.be is het hoofddomein (in Netlify: Domain management -> primary domain);
-# www.vervolging.be stuurt Netlify daar zelf naartoe.
-# persecution.be (met en zonder www) is een domeinalias: bezoekers komen op de Franse versie
-# (adressen onder /fr/ blijven behouden, al de rest gaat naar de Franse startpagina).
+# Domeinen. Eén site, twee adressen: Nederlands op vervolging.be, Frans op persecution.be/fr/...
+# vervolging.be is het hoofddomein (in Netlify: Domain management -> primary domain);
+# www.vervolging.be stuurt Netlify daar zelf naartoe. persecution.be (met en zonder www) is een domeinalias.
+# Deze regels noemen het domein voluit en gelden dus niet op deploy previews.
+
+# Franse pagina's horen op persecution.be (ook oude links en zoekresultaten)
 [[redirects]]
-  from = "https://persecution.be/"
-  to = "https://vervolging.be/fr"
+  from = "https://vervolging.be/fr"
+  to = "https://persecution.be/fr"
   status = 301
   force = true
+[[redirects]]
+  from = "https://vervolging.be/fr/*"
+  to = "https://persecution.be/fr/:splat"
+  status = 301
+  force = true
+
+# persecution.be: zonder www, en de startpagina is de Franse
 [[redirects]]
   from = "https://www.persecution.be/"
-  to = "https://vervolging.be/fr"
-  status = 301
-  force = true
-[[redirects]]
-  from = "https://persecution.be/fr/*"
-  to = "https://vervolging.be/fr/:splat"
-  status = 301
-  force = true
-[[redirects]]
-  from = "https://www.persecution.be/fr/*"
-  to = "https://vervolging.be/fr/:splat"
-  status = 301
-  force = true
-[[redirects]]
-  from = "https://persecution.be/*"
-  to = "https://vervolging.be/fr"
+  to = "https://persecution.be/fr"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.persecution.be/*"
-  to = "https://vervolging.be/fr"
+  to = "https://persecution.be/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/"
+  to = "https://persecution.be/fr"
+  status = 301
+  force = true
+
+# Nederlandse pagina's horen op vervolging.be. Nieuwe Nederlandse pagina? Zet ze hier ook bij
+# (`npm run vertalingen` meldt het als ze ontbreekt).
+[[redirects]]
+  from = "https://persecution.be/over-ons"
+  to = "https://vervolging.be/over-ons"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/ons-werk"
+  to = "https://vervolging.be/ons-werk"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/doe-mee"
+  to = "https://vervolging.be/doe-mee"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/getuigenissen"
+  to = "https://vervolging.be/getuigenissen"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/agenda"
+  to = "https://vervolging.be/agenda"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/de-stem"
+  to = "https://vervolging.be/de-stem"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/noord-korea"
+  to = "https://vervolging.be/noord-korea"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/steun-ons"
+  to = "https://vervolging.be/steun-ons"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/contact"
+  to = "https://vervolging.be/contact"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/privacy"
+  to = "https://vervolging.be/privacy"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/bedankt"
+  to = "https://vervolging.be/bedankt"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/over-ons/*"
+  to = "https://vervolging.be/over-ons/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/doe-mee/*"
+  to = "https://vervolging.be/doe-mee/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://persecution.be/lezen/*"
+  to = "https://vervolging.be/lezen/:splat"
   status = 301
   force = true
 
@@ -95,6 +167,13 @@
   from = "/fr/*"
   to = "/fr/404"
   status = 404
+
+# Andere onbekende adressen op persecution.be: naar de Franse startpagina.
+# Zonder force, zodat bestaande bestanden (afbeeldingen, pdf's, opmaak) gewoon geladen worden.
+[[redirects]]
+  from = "https://persecution.be/*"
+  to = "https://persecution.be/fr"
+  status = 301
 
 [[headers]]
   for = "/*"

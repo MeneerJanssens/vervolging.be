@@ -1,8 +1,11 @@
 // Tweetaligheid: Nederlands (standaard) en Frans (onder /fr/).
-// persecution.be stuurt bezoekers door naar /fr/ (zie netlify.toml).
+// Nederlandse pagina's staan op vervolging.be, Franse op persecution.be/fr/... (zie netlify.toml).
 //
 // Nieuwe pagina? Zet ze hieronder in `paginas` met haar Franse tegenhanger,
+// en zet een nieuwe Nederlandse pagina ook bij de domeinregels in netlify.toml,
 // zodat de taalknop en de hreflang-links kloppen. `npm run vertalingen` toont wat nog ontbreekt.
+
+import { site } from '../data/site';
 
 export type Taal = 'nl' | 'fr';
 export const talen: Taal[] = ['nl', 'fr'];
@@ -53,6 +56,15 @@ export function tegenhanger(pad: string, naar: Taal): string {
 /** Een intern adres uit de (Nederlandse) content omzetten naar de taal van de pagina. Externe links blijven ongewijzigd. */
 export const lokaal = (href: string, taal: Taal) =>
   taal === 'nl' || !href.startsWith('/') || taalVan(href) === 'fr' ? href : tegenhanger(href, 'fr');
+
+/** Het volledige, officiële adres van een pagina: Frans op persecution.be, Nederlands op vervolging.be. */
+export const volledigAdres = (pad: string) => new URL(pad, taalVan(pad) === 'fr' ? site.fransDomein : site.domein);
+
+/**
+ * Link voor de taalknop. Op de echte site gaat die naar het andere domein;
+ * lokaal en op een deploy preview blijft hij binnen dezelfde site, zodat je beide talen kan nakijken.
+ */
+export const taalLink = (pad: string) => (process.env.CONTEXT === 'production' ? volledigAdres(pad).href : pad);
 
 /** Datumnotatie per taal. */
 export const locale: Record<Taal, string> = { nl: 'nl-BE', fr: 'fr-BE' };
